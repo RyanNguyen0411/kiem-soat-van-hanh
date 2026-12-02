@@ -57,13 +57,15 @@ export interface UserOnlineStatus {
   ip?: string;
 }
 
-// 5 Bưu cục chính thức khu vực Long An
+// 7 Bưu cục chính thức khu vực Long An
 export const OFFICIAL_POST_OFFICES = [
   { code: '22206000', name: '(LAN) Rạch Kiến', shortName: 'Rạch Kiến', defaultPass: '22206000@K' },
   { code: '21710000', name: '(LAN) Tầm Vu', shortName: 'Tầm Vu', defaultPass: '21710000@TV' },
   { code: '22849000', name: '(LAN) Phước Lý', shortName: 'Phước Lý', defaultPass: '22849000@LP' },
   { code: '23220000', name: '(LAN) Cần Đước 1', shortName: 'Cần Đước 1', defaultPass: '23220000@CDD' },
-  { code: '21529000', name: '(LAN) Cần Giuộc', shortName: 'Cần Giuộc', defaultPass: '21529000@CCG' }
+  { code: '21529000', name: '(LAN) Cần Giuộc', shortName: 'Cần Giuộc', defaultPass: '21529000@CCG' },
+  { code: '23082000', name: '(LAN) Tân Tập', shortName: 'Tân Tập', defaultPass: '23082000@TT' },
+  { code: '20665000', name: '(LAN) Bến Lức', shortName: 'Bến Lức', defaultPass: '20665000@BL' }
 ];
 
 // Danh sách Tab mặc định nhân viên được cấp quyền
@@ -253,6 +255,32 @@ function getInitialAccounts(): PostOfficeAccount[] {
       postOffice: '(LAN) Cần Giuộc',
       postOfficeCode: '21529000',
       displayName: 'Bưu Cục Cần Giuộc (21529000)',
+      allowedTabs: [...DEFAULT_STAFF_ALLOWED_TABS],
+      failedAttempts: 0,
+      isLocked: false,
+      isActive: true,
+      createdAt: now
+    },
+    {
+      id: 'po_code_23082000',
+      username: '23082000',
+      password: '23082000@TT',
+      postOffice: '(LAN) Tân Tập',
+      postOfficeCode: '23082000',
+      displayName: 'Bưu Cục Tân Tập (23082000)',
+      allowedTabs: [...DEFAULT_STAFF_ALLOWED_TABS],
+      failedAttempts: 0,
+      isLocked: false,
+      isActive: true,
+      createdAt: now
+    },
+    {
+      id: 'po_code_20665000',
+      username: '20665000',
+      password: '20665000@BL',
+      postOffice: '(LAN) Bến Lức',
+      postOfficeCode: '20665000',
+      displayName: 'Bưu Cục Bến Lức (20665000)',
       allowedTabs: [...DEFAULT_STAFF_ALLOWED_TABS],
       failedAttempts: 0,
       isLocked: false,

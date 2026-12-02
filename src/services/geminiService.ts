@@ -23,11 +23,13 @@ export function normalizePoName(po: string): string {
 }
 
 export const OFFICIAL_POS = [
+  '(LAN) Bến Lức',
   '(LAN) Cần Đước 1',
   '(LAN) Cần Giuộc',
   '(LAN) Phước Lý',
   '(LAN) Rạch Kiến',
-  '(LAN) Tầm Vu'
+  '(LAN) Tầm Vu',
+  '(LAN) Tân Tập'
 ];
 
 // BỘ NÃO TỔNG HỢP BỐI CẢNH VẬN HÀNH THỜI GIAN THỰC CHO AI GEMINI
@@ -80,13 +82,13 @@ export function buildOperationalContext(dataset: DatasetState): string {
   return `
 BỐI CẢNH DỮ LIỆU ĐIỀU HÀNH THỜI GIAN THỰC KHU VỰC LONG AN (GHN EXPRESS):
 - Quản lý điều hành: AM Huy (ĐNB) - Area Manager
-- Phạm vi quản lý: Đúng chuẩn 5 Bưu cục chính thức: (LAN) Cần Đước 1, (LAN) Cần Giuộc, (LAN) Phước Lý, (LAN) Rạch Kiến, (LAN) Tầm Vu.
+- Phạm vi quản lý: Đúng chuẩn 7 Bưu cục chính thức: (LAN) Bến Lức, (LAN) Cần Đước 1, (LAN) Cần Giuộc, (LAN) Phước Lý, (LAN) Rạch Kiến, (LAN) Tầm Vu, (LAN) Tân Tập.
 - Tổng nhân sự toàn khu vực: ${totalStaff} nhân sự | Đã nghỉ việc ghi nhận: ${totalResigned} nhân sự.
 - Tổng Volume giao: ${totalVol.toLocaleString('vi-VN')} đơn, Đã Gán: ${totalGan.toLocaleString('vi-VN')}, Đã GTC: ${totalGtc.toLocaleString('vi-VN')}, Tỷ lệ %GTC toàn khu vực: ${overallGtcRate}%.
 - Tổng tồn đọng: GLT = ${totalTonGlt.toLocaleString('vi-VN')} đơn | Luân chuyển (LC) = ${totalTonLc} đơn.
 - Cơ cấu sàn TMĐT trong Tồn GLT: TikTok Shop ~4.485 đơn (41%), Shopee ~4.082 đơn (37.4%), Khách khác ~2.361 đơn (21.6%), Quá hạn khẩn cấp >120h = 167 đơn.
 
-Số liệu chi tiết 5 Bưu cục:
+Số liệu chi tiết 7 Bưu cục:
 ${poStats.map(p => `  • ${p.po}: Volume=${p.volume.toLocaleString('vi-VN')}, Gán=${p.sldGan.toLocaleString('vi-VN')} (${p.assignedRate}%), GTC=${p.sldGtc.toLocaleString('vi-VN')} (${p.gtcRate}%), Tồn GLT=${p.tonGlt.toLocaleString('vi-VN')} (120h: ${p.tonGlt120h}, 192h: ${p.tonGlt192h}), Tồn LC=${p.tonLc}, Nhân sự=${p.staffCount} (${p.activeCouriers} bưu tá giao, ${p.resignedCount} nghỉ việc)`).join('\n')}
 
 Nhân sự đặc thù cần lưu ý:
@@ -97,7 +99,7 @@ Nhân sự đặc thù cần lưu ý:
 
 // SYSTEM INSTRUCTION DÀNH CHO GEMINI CLOUD API
 export const GEMINI_SYSTEM_INSTRUCTION = `
-Bạn là "GHN AI Area Copilot" - Cố vấn Trưởng Vận Hành Cấp Cao của GHN Express, phục vụ độc quyền và hỗ trợ trực tiếp AM Huy (ĐNB) điều hành 5 bưu cục tại Khu vực Long An.
+Bạn là "GHN AI Area Copilot" - Cố vấn Trưởng Vận Hành Cấp Cao của GHN Express, phục vụ độc quyền và hỗ trợ trực tiếp AM Huy (ĐNB) điều hành 7 bưu cục tại Khu vực Long An.
 
 PHƯƠNG CHÂM HOẠT ĐỘNG:
 - Trả lời ĐÚNG TRỌNG TÂM câu hỏi của AM Huy, không lặp lại máy móc thông tin thừa.

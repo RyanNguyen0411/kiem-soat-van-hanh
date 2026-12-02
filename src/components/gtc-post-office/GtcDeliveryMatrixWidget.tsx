@@ -98,7 +98,7 @@ export const GtcDeliveryMatrixWidget: React.FC<GtcDeliveryMatrixWidgetProps> = (
   };
 
   const gtcDeliveryDailyData = useMemo(() => {
-    const MANAGED_POS = ['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'];
+    const MANAGED_POS = ['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'];
     
     // Dates from selected weeks
     let weekDates: Set<string> | null = null;
@@ -170,7 +170,7 @@ export const GtcDeliveryMatrixWidget: React.FC<GtcDeliveryMatrixWidgetProps> = (
   }, [dataset.gtcBuuCuc, gtcDeliverySelectedWeeks, gtcDeliverySelectedDates, gtcDeliverySelectedLoaiHangs, availableWeeks]);
 
   const filteredGtcDeliveryDaily = useMemo(() => {
-    const MANAGED_POS = ['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'];
+    const MANAGED_POS = ['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'];
     const result = gtcDeliveryDailyData.filter(item => {
       if (gtcDeliveryFilterPo !== 'all' && item.buuCuc !== gtcDeliveryFilterPo) return false;
       if (gtcDeliverySearch.trim()) {
@@ -279,7 +279,7 @@ export const GtcDeliveryMatrixWidget: React.FC<GtcDeliveryMatrixWidgetProps> = (
   const [chartSelectedLoaiHangs, setChartSelectedLoaiHangs] = useState<string[]>([]);
 
   const chartFilteredRecords = useMemo(() => {
-    const MANAGED_POS = ['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'];
+    const MANAGED_POS = ['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'];
     
     let validDates: Set<string> | null = null;
     if (chartSelectedDates.length > 0) {
@@ -307,7 +307,7 @@ export const GtcDeliveryMatrixWidget: React.FC<GtcDeliveryMatrixWidgetProps> = (
   }, [dataset.gtcBuuCuc, chartSelectedPos, chartSelectedMonths, chartSelectedWeeks, chartSelectedDates, chartSelectedLoaiHangs, availableMonths, availableWeeks]);
 
   const chartDataByPo = useMemo(() => {
-    const MANAGED_POS = ['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'];
+    const MANAGED_POS = ['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'];
     const targetPos = chartSelectedPos.length > 0 ? chartSelectedPos : MANAGED_POS;
 
     return targetPos.map(po => {
@@ -412,7 +412,7 @@ export const GtcDeliveryMatrixWidget: React.FC<GtcDeliveryMatrixWidgetProps> = (
                 </h3>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Tổng hợp dữ liệu theo 5 bưu cục đang quản lý và ngày vận hành (ngày gần nhất đến xa nhất). 
+                Tổng hợp dữ liệu theo 7 bưu cục đang quản lý và ngày vận hành (ngày gần nhất đến xa nhất). 
                 Volume = Hàng mới ca 1 + Hàng mới ca 2 + Hàng tồn; % Gán = SLĐ Gán / Volume; % GTC Bưu cục = SLĐ GTC / Volume; Tồn đọng = Volume - SLĐ GTC. Nhấn vào dòng để xem chi tiết ca. Cho phép xuất toàn bộ về Excel.
               </p>
             </div>
@@ -449,8 +449,8 @@ export const GtcDeliveryMatrixWidget: React.FC<GtcDeliveryMatrixWidgetProps> = (
                     }}
                     className="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 text-xs rounded-lg px-2.5 py-1 font-semibold focus:ring-1 focus:ring-emerald-500 focus:outline-none"
                   >
-                    <option value="all">Tất cả 5 bưu cục</option>
-                    {['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'].map(po => (
+                    <option value="all">Tất cả 7 bưu cục</option>
+                    {['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'].map(po => (
                       <option key={po} value={po}>{po}</option>
                     ))}
                   </select>
@@ -1002,11 +1002,13 @@ export const GtcDeliveryMatrixWidget: React.FC<GtcDeliveryMatrixWidgetProps> = (
                   label="Bưu Cục"
                   icon={<Building2 className="w-3.5 h-3.5 text-orange-600" />}
                   options={[
+                    { label: '(LAN) Bến Lức', value: '(LAN) Bến Lức' },
                     { label: '(LAN) Cần Đước 1', value: '(LAN) Cần Đước 1' },
                     { label: '(LAN) Cần Giuộc', value: '(LAN) Cần Giuộc' },
                     { label: '(LAN) Phước Lý', value: '(LAN) Phước Lý' },
                     { label: '(LAN) Rạch Kiến', value: '(LAN) Rạch Kiến' },
-                    { label: '(LAN) Tầm Vu', value: '(LAN) Tầm Vu' }
+                    { label: '(LAN) Tầm Vu', value: '(LAN) Tầm Vu' },
+                    { label: '(LAN) Tân Tập', value: '(LAN) Tân Tập' }
                   ]}
                   selectedValues={chartSelectedPos}
                   onChange={setChartSelectedPos}

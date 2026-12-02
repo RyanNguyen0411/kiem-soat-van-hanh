@@ -34,11 +34,13 @@ import { useAuth } from '../../context/AuthContext';
 
 // Bảng màu nhận diện thương hiệu chuẩn từng bưu cục GHN
 export const PO_PALETTE: Record<string, { main: string; light: string; border: string }> = {
+  '(LAN) Bến Lức':    { main: '#EAB308', light: '#FEFCE8', border: '#FEF08A' }, // Yellow
   '(LAN) Cần Đước 1': { main: '#06B6D4', light: '#ECFEFF', border: '#A5F3FC' }, // Cyan
   '(LAN) Cần Giuộc':  { main: '#3B82F6', light: '#EFF6FF', border: '#BFDBFE' }, // Blue
   '(LAN) Phước Lý':   { main: '#8B5CF6', light: '#F5F3FF', border: '#DDD6FE' }, // Purple
   '(LAN) Rạch Kiến':  { main: '#F26522', light: '#FFF7ED', border: '#FFEDD5' }, // GHN Orange
-  '(LAN) Tầm Vu':    { main: '#10B981', light: '#ECFDF5', border: '#A7F3D0' }  // Emerald
+  '(LAN) Tầm Vu':     { main: '#10B981', light: '#ECFDF5', border: '#A7F3D0' }, // Emerald
+  '(LAN) Tân Tập':    { main: '#14B8A6', light: '#F0FDFA', border: '#99F6E4' }  // Teal
 };
 
 interface GtcDailyTrendSectionProps {
@@ -62,11 +64,13 @@ export const GtcDailyTrendSection: React.FC<GtcDailyTrendSectionProps> = ({
   const allManagedPos = useMemo(() => {
     if (isStaff && assignedPo) return [assignedPo];
     return [
+      '(LAN) Bến Lức',
       '(LAN) Cần Đước 1',
       '(LAN) Cần Giuộc',
       '(LAN) Phước Lý',
       '(LAN) Rạch Kiến',
-      '(LAN) Tầm Vu'
+      '(LAN) Tầm Vu',
+      '(LAN) Tân Tập'
     ];
   }, [isStaff, assignedPo]);
 
@@ -779,7 +783,7 @@ export const GtcDailyTrendSection: React.FC<GtcDailyTrendSectionProps> = ({
                 type="button"
                 onClick={handleToggleAllPos}
                 className="text-[10px] font-bold text-orange-600 hover:text-orange-700 dark:text-orange-400 underline shrink-0 cursor-pointer"
-                title={selectedPos.length === allManagedPos.length ? 'Bỏ chọn toàn bộ' : 'Chọn tất cả 5 bưu cục'}
+                title={selectedPos.length === allManagedPos.length ? 'Bỏ chọn toàn bộ' : 'Chọn tất cả 7 bưu cục'}
               >
                 {selectedPos.length === allManagedPos.length ? 'Bỏ' : 'Tất cả'}
               </button>

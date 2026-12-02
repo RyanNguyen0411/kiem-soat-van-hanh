@@ -488,7 +488,7 @@ export const OverviewTab: React.FC = () => {
   // LOGIC CHUYÊN SÂU DATA ANALYST: TỔNG HỢP GTC, TỒN KHO, NHÂN SỰ, CA 2
   // =========================================================================
   const operationalScorecard = useMemo(() => {
-    const targetPos = ['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'];
+    const targetPos = ['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'];
 
     return targetPos.map(po => {
       const poGtc = filteredGtcBc.filter(r => r.buuCuc === po);
@@ -728,7 +728,7 @@ export const OverviewTab: React.FC = () => {
   // =========================================================================
   const executiveOperationalAlerts = useMemo(() => {
     const isAll = filterBuuCuc === 'all';
-    const allPos = ['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'];
+    const allPos = ['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'];
 
     // 1. Xác định nhãn ngữ cảnh thời gian đang lọc
     let timeLabel = 'Toàn kỳ ghi nhận';
@@ -746,7 +746,7 @@ export const OverviewTab: React.FC = () => {
 
     const loaiHangLabel = filterLoaiHang !== 'all' ? ` • ${filterLoaiHang}` : '';
 
-    // 2. Tính toán hiệu suất chuẩn 5 bưu cục theo kỳ thời gian (để xếp hạng & đối soát tương quan)
+    // 2. Tính toán hiệu suất chuẩn 7 bưu cục theo kỳ thời gian (để xếp hạng & đối soát tương quan)
     const regionalScorecard = allPos.map(po => {
       const poGtc = dataset.gtcBuuCuc.filter(r => {
         if (r.buuCuc !== po) return false;
@@ -951,7 +951,7 @@ export const OverviewTab: React.FC = () => {
           </span>
         ) : (
           <span>
-            Kho hàng 5 bưu cục kiểm soát tốt, không phát sinh đơn quá hạn khẩn cấp &gt; 120h. Tổng tồn kho hiện tại gồm <b>{currentGlt.length.toLocaleString('vi-VN')} đơn GLT</b> ({donGiaoTon} giao tồn, {donLayTon} lấy tồn) và <b>{currentLc.length} đơn LC</b>.
+            Kho hàng 7 bưu cục kiểm soát tốt, không phát sinh đơn quá hạn khẩn cấp &gt; 120h. Tổng tồn kho hiện tại gồm <b>{currentGlt.length.toLocaleString('vi-VN')} đơn GLT</b> ({donGiaoTon} giao tồn, {donLayTon} lấy tồn) và <b>{currentLc.length} đơn LC</b>.
           </span>
         ),
         directive: topUrgentBc[0] && totalUrgent120h > 0
@@ -1013,11 +1013,11 @@ export const OverviewTab: React.FC = () => {
       title: targetPoStats 
         ? `🏢 Bưu Cục ${filterBuuCuc}: ${targetPoStats.tierLabel}` 
         : `🏢 Bưu Cục ${filterBuuCuc}`,
-      badge: targetPoStats ? `Hạng #${poRank}/5 BC (${targetPoStats.healthScore}/100đ)` : 'Chi tiết BC',
+      badge: targetPoStats ? `Hạng #${poRank}/7 BC (${targetPoStats.healthScore}/100đ)` : 'Chi tiết BC',
       badgeColor: targetPoStats?.tierBadge || 'bg-blue-600 text-white',
       content: targetPoStats ? (
         <span>
-          Sản lượng kỳ này: <b>{targetPoStats.totalVol.toLocaleString('vi-VN')} đơn</b>. Tỷ lệ %GTC đạt <b>{targetPoStats.gtcRate.toFixed(2)}%</b> ({targetPoStats.gtcGap >= 0 ? `+${targetPoStats.gtcGap.toFixed(1)}% vượt chuẩn` : `${targetPoStats.gtcGap.toFixed(1)}% so với chuẩn 70%`}). Tỷ lệ gán hàng đạt <b>{targetPoStats.assignedRate.toFixed(1)}%</b>. Bưu cục hiện đứng thứ <b>#{poRank}/5 bưu cục</b> toàn khu vực Long An.
+          Sản lượng kỳ này: <b>{targetPoStats.totalVol.toLocaleString('vi-VN')} đơn</b>. Tỷ lệ %GTC đạt <b>{targetPoStats.gtcRate.toFixed(2)}%</b> ({targetPoStats.gtcGap >= 0 ? `+${targetPoStats.gtcGap.toFixed(1)}% vượt chuẩn` : `${targetPoStats.gtcGap.toFixed(1)}% so với chuẩn 70%`}). Tỷ lệ gán hàng đạt <b>{targetPoStats.assignedRate.toFixed(1)}%</b>. Bưu cục hiện đứng thứ <b>#{poRank}/7 bưu cục</b> toàn khu vực Long An.
         </span>
       ) : 'Đang tính toán số liệu...',
       directive: targetPoStats && targetPoStats.gtcGap < 0
@@ -1215,9 +1215,9 @@ export const OverviewTab: React.FC = () => {
     setDrillDownState({
       isOpen: true,
       title: 'Drill-Down Chi Tiết: Sản Lượng Volume Vận Hành',
-      subtitle: `Phạm vi: ${filterBuuCuc === 'all' ? 'Toàn bộ 5 bưu cục Long An' : filterBuuCuc} • ${effectiveDates.length} ngày`,
+      subtitle: `Phạm vi: ${filterBuuCuc === 'all' ? 'Toàn bộ 7 bưu cục Long An' : filterBuuCuc} • ${effectiveDates.length} ngày`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Thời gian', value: filterMonth !== 'all' ? `Tháng ${filterMonth}` : 'Toàn bộ kỳ' }
       ],
       data: safeVolumeData,
@@ -1261,9 +1261,9 @@ export const OverviewTab: React.FC = () => {
     setDrillDownState({
       isOpen: true,
       title: 'Drill-Down Chi Tiết: Giao Thành Công (GTC)',
-      subtitle: `Phạm vi: ${filterBuuCuc === 'all' ? 'Toàn bộ 5 bưu cục Long An' : filterBuuCuc} • Công thức chuẩn %GTC = SUM(SLĐ GTC) / SUM(Volume)`,
+      subtitle: `Phạm vi: ${filterBuuCuc === 'all' ? 'Toàn bộ 7 bưu cục Long An' : filterBuuCuc} • Công thức chuẩn %GTC = SUM(SLĐ GTC) / SUM(Volume)`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Chỉ số', value: '% GTC Chuẩn: ' + kpis.gtcRateTotal.toFixed(2) + '%' }
       ],
       data: safeGtcData,
@@ -1291,7 +1291,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Danh Sách Đơn Tồn Đọng GLT (Giao - Lấy - Trả)',
       subtitle: `Phát hiện: ${filteredGlt.length.toLocaleString('vi-VN')} đơn tồn GLT thực tế`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Phân loại', value: 'GLT Backlog' }
       ],
       data: filteredGlt,
@@ -1330,7 +1330,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Đơn Tồn Đọng Luân Chuyển (LC)',
       subtitle: `Tổng cộng ${filteredLc.length} đơn tồn kho luân chuyển`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Phân loại', value: 'LC Backlog' }
       ],
       data: filteredLc,
@@ -1368,7 +1368,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Danh Sách Đơn Tồn Quá Hạn Khẩn Cấp (≥120h)',
       subtitle: 'Cảnh báo SLA: Cần can thiệp ngay để phòng ngừa khiếu nại và vi phạm cam kết',
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Ngưỡng tuổi tồn', value: '≥ 120 giờ' }
       ],
       data: overdueList,
@@ -1412,7 +1412,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Hoa Hồng & Quỹ Lương Quản Trị',
       subtitle: `Tổng lương ghi nhận: ${kpis.totalSalary.toLocaleString('vi-VN')} VNĐ`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Phân hệ', value: 'Hoa Hồng Ngày' }
       ],
       data: safeSalaryData,
@@ -1457,7 +1457,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Danh Sách Bưu Tá & Hiệu Suất Giao Hàng',
       subtitle: `Tổng số bưu tá: ${safeEmpData.length} nhân sự`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Phân hệ', value: 'GTC Nhân Viên' }
       ],
       data: safeEmpData,
@@ -1546,7 +1546,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Toàn Bộ Đơn Hàng Duy Nhất (Unique Backlog Orders)',
       subtitle: `Tổng cộng ${combined.length.toLocaleString('vi-VN')} đơn hàng duy nhất đang tồn kho được định danh bằng mã đơn`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Tập dữ liệu', value: 'GLT (10.928) + LC (284)' },
         { label: 'Mức xác minh', value: 'VERIFIED' }
       ],
@@ -1611,7 +1611,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Nghiệp Vụ Lấy Hàng Bưu Tá (Pickup Tasks)',
       subtitle: `Tổng cộng ${totalGan.toLocaleString('vi-VN')} lượt gán lấy • ${totalTC.toLocaleString('vi-VN')} lượt lấy TC • %LTC: ${overallRate.toFixed(1)}%`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Nguồn', value: 'Hoa hồng ngày (gid=17496552)' },
         { label: 'Trạng thái', value: 'PARTIALLY VERIFIED' }
       ],
@@ -1643,7 +1643,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Đơn Tồn Đọng Lấy Hàng (Pickup Backlog)',
       subtitle: `Tổng cộng ${pickupBacklog.length.toLocaleString('vi-VN')} đơn hàng cần lấy đang tồn kho`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Loại đơn', value: 'Lấy (GLT)' }
       ],
       data: pickupBacklog,
@@ -1678,7 +1678,7 @@ export const OverviewTab: React.FC = () => {
       title: 'Drill-Down Chi Tiết: Đơn Tồn Đọng Trả Hàng (Return Backlog)',
       subtitle: `Tổng cộng ${returnList.length} đơn hàng trả đang tồn kho (${gltReturn.length} GLT + ${lcReturn.length} LC)`,
       appliedFilters: [
-        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 5 bưu cục' : filterBuuCuc },
+        { label: 'Bưu cục', value: filterBuuCuc === 'all' ? 'Tất cả 7 bưu cục' : filterBuuCuc },
         { label: 'Phân loại', value: 'Trả Hàng (Return)' }
       ],
       data: returnList,
@@ -1755,7 +1755,7 @@ export const OverviewTab: React.FC = () => {
                 </span>
               </div>
               <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight line-clamp-1 mt-0.5">
-                Trung tâm chỉ huy điều hành vĩ mô &amp; cảnh báo trọng yếu 5 bưu cục Long An
+                Trung tâm chỉ huy điều hành vĩ mô &amp; cảnh báo trọng yếu 7 bưu cục Long An
               </p>
             </div>
           </div>
@@ -1787,7 +1787,7 @@ export const OverviewTab: React.FC = () => {
             >
               <span>GTC Bưu Cục</span>
               <span className="px-1 py-0.1 rounded text-[8px] bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold">
-                5 BC
+                7 BC
               </span>
             </button>
             <button
@@ -1830,7 +1830,7 @@ export const OverviewTab: React.FC = () => {
               className="h-[30px] sm:h-[32px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-[11px] rounded-lg px-2 py-0.5 font-semibold focus:ring-1 focus:ring-orange-500 focus:outline-none cursor-pointer shadow-2xs"
               title="Lọc theo bưu cục"
             >
-              <option value="all">Tất cả 5 bưu cục</option>
+              <option value="all">Tất cả 7 bưu cục</option>
               {buuCucOptions.map(b => (
                 <option key={b} value={b}>
                   {b}
@@ -2796,7 +2796,7 @@ export const OverviewTab: React.FC = () => {
             {kpis.activeEmployeesCount} bưu tá
           </div>
           <div className="text-[10px] text-slate-400 mt-0.5 text-center">
-            {filterBuuCuc === 'all' ? '5 Bưu cục hoạt động' : filterBuuCuc}
+            {filterBuuCuc === 'all' ? '7 Bưu cục hoạt động' : filterBuuCuc}
           </div>
         </div>
       </div>
@@ -2876,7 +2876,7 @@ export const OverviewTab: React.FC = () => {
         <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between bg-slate-50/60 dark:bg-slate-750">
           <div>
             <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-              Bảng Tổng Hợp Vận Hành 5 Bưu Cục (Nhấn Để Mở Rộng Chi Tiết)
+              Bảng Tổng Hợp Vận Hành 7 Bưu Cục (Nhấn Để Mở Rộng Chi Tiết)
             </h3>
             <p className="text-[11px] text-slate-400">
               Cung cấp khả năng drill-down trực tiếp xuống danh sách nhân viên, cơ cấu ca hàng và đơn tồn
@@ -3374,12 +3374,12 @@ export const OverviewTab: React.FC = () => {
 
       {/* Row 2 Charts: Post Office Comparisons, Backlog, Aging */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Biểu đồ 4: So sánh %GTC giữa 5 Bưu cục */}
+        {/* Biểu đồ 4: So sánh %GTC giữa 7 Bưu cục */}
         <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                4. So Sánh %GTC Giữa 5 Bưu Cục
+                4. So Sánh %GTC Giữa 7 Bưu Cục
               </h4>
               <p className="text-[11px] text-slate-400">Hiệu suất giao thành công tích lũy</p>
             </div>
@@ -3499,12 +3499,12 @@ export const OverviewTab: React.FC = () => {
 
       {/* Row 3 Charts: Volume ranking, Salary breakdown, and Salary vs GTC */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Biểu đồ 5: Xếp hạng sản lượng 5 bưu cục */}
+        {/* Biểu đồ 5: Xếp hạng sản lượng 7 bưu cục */}
         <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                5. Xếp Hạng Sản Lượng 5 Bưu Cục
+                5. Xếp Hạng Sản Lượng 7 Bưu Cục
               </h4>
               <p className="text-[11px] text-slate-400">Sản lượng theo bộ lọc thời gian</p>
             </div>
@@ -3694,7 +3694,7 @@ export const OverviewTab: React.FC = () => {
                 <HeartPulse className="w-4 h-4" />
               </span>
               <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
-                Ma Trận Sức Khỏe Vận Hành Toàn Diện 5 Bưu Cục (Operational Balanced Scorecard)
+                Ma Trận Sức Khỏe Vận Hành Toàn Diện 7 Bưu Cục (Operational Balanced Scorecard)
               </h3>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
@@ -3717,7 +3717,7 @@ export const OverviewTab: React.FC = () => {
               <span className="text-xs text-slate-400 font-semibold">/100 (Hạng B)</span>
             </div>
             <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5 block">
-              {operationalScorecard.filter(p => p.healthScore >= 65).length}/5 Bưu cục duy trì Hạng A &amp; B
+              {operationalScorecard.filter(p => p.healthScore >= 65).length}/7 Bưu cục duy trì Hạng A &amp; B
             </span>
           </div>
 
@@ -3748,7 +3748,7 @@ export const OverviewTab: React.FC = () => {
               {filterBuuCuc === 'all' ? (dataset.nhanSu.length || 81) : dataset.nhanSu.filter(r => r.buuCuc === filterBuuCuc).length} <span className="text-xs text-slate-400 font-normal">Nhân sự</span>
             </div>
             <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium mt-0.5 block">
-              {filterBuuCuc === 'all' ? 'Toàn bộ 5 bưu cục' : `Định biên ${filterBuuCuc}`}
+              {filterBuuCuc === 'all' ? 'Toàn bộ 7 bưu cục' : `Định biên ${filterBuuCuc}`}
             </span>
           </div>
         </div>
@@ -3972,7 +3972,7 @@ export const OverviewTab: React.FC = () => {
               </h3>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-              Định vị vị thế vận hành của 5 Bưu cục trên ma trận 2 chiều: Trục Hoành (Sản lượng Volume) &times; Trục Tung (Chất lượng GTC)
+              Định vị vị thế vận hành của 7 Bưu cục trên ma trận 2 chiều: Trục Hoành (Sản lượng Volume) &times; Trục Tung (Chất lượng GTC)
             </p>
           </div>
           <span className="text-[11px] font-medium text-slate-400 self-start sm:self-auto">
@@ -4138,7 +4138,7 @@ export const OverviewTab: React.FC = () => {
                 <PackageX className="w-4 h-4" />
               </span>
               <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
-                Ma Trận Tuổi Tồn Đọng × 5 Bưu Cục (Aging Backlog Matrix)
+                Ma Trận Tuổi Tồn Đọng × 7 Bưu Cục (Aging Backlog Matrix)
               </h3>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -4253,7 +4253,7 @@ export const OverviewTab: React.FC = () => {
             <span className="px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               <span>
-                {filterBuuCuc === 'all' ? 'Toàn 5 Bưu Cục' : filterBuuCuc} &bull; {effectiveDates.length > 0 && effectiveDates.length < allUniqueDatesDesc.length ? `${effectiveDates.length} ngày chọn lọc` : 'Toàn kỳ'}
+                {filterBuuCuc === 'all' ? 'Toàn 7 Bưu Cục' : filterBuuCuc} &bull; {effectiveDates.length > 0 && effectiveDates.length < allUniqueDatesDesc.length ? `${effectiveDates.length} ngày chọn lọc` : 'Toàn kỳ'}
               </span>
             </span>
           </div>

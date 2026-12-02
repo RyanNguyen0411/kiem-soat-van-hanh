@@ -106,7 +106,7 @@ export const GoogleSheetsLockModal: React.FC = () => {
               <span>CẢNH BÁO AN TOÀN DỮ LIỆU</span>
             </div>
             <p className="text-[11px] text-red-800 dark:text-red-200/90 leading-relaxed">
-              File Google Sheets gốc chứa toàn bộ dữ liệu 5 bưu cục đang quản lý. Bất kỳ chỉnh sửa hay xóa nhầm cấu trúc cột đều sẽ làm gián đoạn toàn bộ hệ thống Dashboard.
+              File Google Sheets gốc chứa toàn bộ dữ liệu 7 bưu cục đang quản lý. Bất kỳ chỉnh sửa hay xóa nhầm cấu trúc cột đều sẽ làm gián đoạn toàn bộ hệ thống Dashboard.
             </p>
             <p className="text-[10px] text-red-600 dark:text-red-400 font-semibold italic">
               * Quản trị viên: <strong>{currentUser?.name || 'AM Huy (ĐNB)'}</strong> ({currentUser?.role || 'area_manager'}).

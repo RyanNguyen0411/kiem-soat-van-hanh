@@ -226,7 +226,7 @@ export const BaoCaoGtcBcTab: React.FC = () => {
     if (isStaff && assignedPo) return [assignedPo];
     const fromNs = [...new Set(effectiveNhanSu.map(r => normalizePostOfficeName(r.buuCuc)))].filter(Boolean);
     if (fromNs.length > 0) return fromNs.sort();
-    return ['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'];
+    return ['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'];
   }, [effectiveNhanSu, isStaff, assignedPo]);
 
   // Active delivery workforce (NVPTTT / Bưu tá giao nhận) in Task "Nhân sự" (Real-time roster)
@@ -1268,7 +1268,7 @@ export const BaoCaoGtcBcTab: React.FC = () => {
                   {allFilteredOffStaff.length} Bưu tá nghỉ OFF
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  {selectedBuuCuc === 'all' ? 'Toàn bộ 5 bưu cục' : selectedBuuCuc} ({totalFilteredRoster} NVPTTT)
+                  {selectedBuuCuc === 'all' ? 'Toàn bộ 7 bưu cục' : selectedBuuCuc} ({totalFilteredRoster} NVPTTT)
                 </span>
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2010,7 +2010,7 @@ export const BaoCaoGtcBcTab: React.FC = () => {
                       className="text-sky-600 focus:ring-sky-500 cursor-pointer"
                     />
                     <div>
-                      <div className="font-bold text-slate-900 dark:text-white">Toàn bộ 5 bưu cục quản lý</div>
+                      <div className="font-bold text-slate-900 dark:text-white">Toàn bộ 7 bưu cục quản lý</div>
                       <div className="text-[11px] text-slate-500">Mỗi bưu cục là 1 tấm ảnh riêng biệt ({postOfficeReportData.length} ảnh)</div>
                     </div>
                   </label>

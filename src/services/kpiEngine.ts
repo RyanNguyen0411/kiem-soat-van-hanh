@@ -893,11 +893,13 @@ export function calculateGtcDeliveryDaily(
   options?: GtcDeliveryFilterOptions
 ): GtcDeliveryDailyItem[] {
   const managedPos = options?.managedPos || [
+    '(LAN) Bến Lức',
     '(LAN) Cần Đước 1',
     '(LAN) Cần Giuộc',
     '(LAN) Phước Lý',
     '(LAN) Rạch Kiến',
-    '(LAN) Tầm Vu'
+    '(LAN) Tầm Vu',
+    '(LAN) Tân Tập'
   ];
 
   let weekDates: Set<string> | null = null;
@@ -1144,6 +1146,8 @@ const PO_COLORS: Record<string, string> = {
   '(LAN) Cần Đước 1': '#10b981',
   '(LAN) Tầm Vu': '#8b5cf6',
   '(LAN) Cần Giuộc': '#ec4899',
+  '(LAN) Tân Tập': '#14b8a6',
+  '(LAN) Bến Lức': '#eab308',
 };
 
 /**
@@ -1151,7 +1155,7 @@ const PO_COLORS: Record<string, string> = {
  */
 export function calculateRegionalInfluenceMatrix(
   records: GtcPostOfficeRecord[],
-  managedPos: string[] = ['(LAN) Rạch Kiến', '(LAN) Phước Lý', '(LAN) Cần Đước 1', '(LAN) Tầm Vu', '(LAN) Cần Giuộc'],
+  managedPos: string[] = ['(LAN) Rạch Kiến', '(LAN) Phước Lý', '(LAN) Cần Đước 1', '(LAN) Tầm Vu', '(LAN) Cần Giuộc', '(LAN) Tân Tập', '(LAN) Bến Lức'],
   filterDates: Set<string> | null = null
 ): RegionalInfluenceData {
   const filtered = records.filter(r => {

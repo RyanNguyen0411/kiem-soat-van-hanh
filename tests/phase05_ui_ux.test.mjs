@@ -71,7 +71,7 @@ test('3. KHẢ NĂNG DRILL-DOWN TƯƠNG TÁC TỪNG KPI CARD VÀ TỪNG BƯU C�
 
 test('4. MA TRẬN CHUYÊN NGHIỆP: TUỔI TỒN ĐỌNG × 5 BƯU CỤC (AGING BACKLOG MATRIX)', () => {
   assert.match(overviewContent, /const backlogAgingMatrix = useMemo/, 'Phải có logic tính toán ma trận tuổi tồn đọng');
-  assert.match(overviewContent, /Ma Trận Tuổi Tồn Đọng × 5 Bưu Cục \(Aging Backlog Matrix\)/, 'Phải hiển thị tiêu đề ma trận tuổi tồn');
+  assert.match(overviewContent, /Ma Trận Tuổi Tồn Đọng × 7 Bưu Cục \(Aging Backlog Matrix\)/, 'Phải hiển thị tiêu đề ma trận tuổi tồn');
   assert.match(overviewContent, /&lt; 72h \(Trong SLA\)/, 'Phải có cột < 72h');
   assert.match(overviewContent, /72h - 120h \(Cận hạn\)/, 'Phải có cột 72h-120h');
   assert.match(overviewContent, /120h - 192h \(Trễ SLA\)/, 'Phải có cột 120h-192h');

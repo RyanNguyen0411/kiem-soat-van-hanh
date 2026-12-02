@@ -93,7 +93,7 @@ test('5. BỘ LỌC ĐẦY ĐỦ: TICK CHỌN BƯU CỤC, THÁNG, TUẦN & THU G
   // 1. Bộ lọc Tick chọn Bưu Cục
   assert.match(cardContent, /handleTogglePo/, 'Hàm xử lý tick chọn bưu cục đa năng');
   assert.match(cardContent, /CheckSquare/, 'Hiển thị icon hộp tick checked khi được chọn');
-  assert.match(cardContent, /Tất cả 5 bưu cục/, 'Có tùy chọn chọn tất cả 5 bưu cục');
+  assert.match(cardContent, /Tất cả 7 bưu cục/, 'Có tùy chọn chọn tất cả 7 bưu cục');
 
   // 2. Bộ lọc Tick chọn Tháng & Tuần
   assert.match(cardContent, /selectedMonth/, 'Quản lý state bộ lọc Tháng');

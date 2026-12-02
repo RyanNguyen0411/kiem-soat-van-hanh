@@ -49,21 +49,25 @@ import type { Column } from '../components/common/DataTable';
 import { sortDatesDesc, extractMonths, extractWeeks, getCurrentMonthKey } from '../utils/dateEngine';
 import type { MonthFilterOption, WeekFilterOption } from '../utils/dateEngine';
 
-// Danh sách bưu cục chuẩn & mã màu nhận diện (5 bưu cục chính thức khu vực Long An)
+// Danh sách bưu cục chuẩn & mã màu nhận diện (7 bưu cục chính thức khu vực Long An)
 const PO_ORDER = [
+  '(LAN) Bến Lức',
   '(LAN) Cần Đước 1',
   '(LAN) Cần Giuộc',
   '(LAN) Phước Lý',
   '(LAN) Rạch Kiến',
-  '(LAN) Tầm Vu'
+  '(LAN) Tầm Vu',
+  '(LAN) Tân Tập'
 ];
 
 const PO_COLOR_MAP: Record<string, { stroke: string; fill: string; short: string }> = {
+  '(LAN) Bến Lức': { stroke: '#EAB308', fill: '#FEF08A', short: 'Bến Lức' },     // Vàng
   '(LAN) Cần Đước 1': { stroke: '#3B82F6', fill: '#BFDBFE', short: 'Cần Đước 1' }, // Xanh dương
   '(LAN) Cần Giuộc': { stroke: '#10B981', fill: '#A7F3D0', short: 'Cần Giuộc' },   // Xanh lục
   '(LAN) Phước Lý': { stroke: '#8B5CF6', fill: '#DDD6FE', short: 'Phước Lý' },     // Tím
   '(LAN) Rạch Kiến': { stroke: '#F97316', fill: '#FED7AA', short: 'Rạch Kiến' },   // Cam GHN
-  '(LAN) Tầm Vu': { stroke: '#EC4899', fill: '#FBCFE8', short: 'Tầm Vu' }          // Hồng
+  '(LAN) Tầm Vu': { stroke: '#EC4899', fill: '#FBCFE8', short: 'Tầm Vu' },         // Hồng
+  '(LAN) Tân Tập': { stroke: '#14B8A6', fill: '#99F6E4', short: 'Tân Tập' }        // Ngọc lam
 };
 
 // =========================================================================
@@ -1237,7 +1241,7 @@ export const DailySalaryTab: React.FC = () => {
         {/* Breakdown từng bưu cục */}
         <div className="space-y-1">
           <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-            Chi tiết 5 Bưu Cục trong ngày:
+            Chi tiết 7 Bưu Cục trong ngày:
           </div>
           {PO_ORDER.map(po => {
             const val = d[po] || 0;
@@ -1474,7 +1478,7 @@ export const DailySalaryTab: React.FC = () => {
     const isFilteredMonth = sec2SelectedMonths.length > 0;
     const isFilteredDate = sec2SelectedDates.length > 0;
 
-    let scopeDesc = 'Toàn bộ 5 bưu cục khu vực Long An';
+    let scopeDesc = 'Toàn bộ 7 bưu cục khu vực Long An';
     if (isFilteredPO) {
       scopeDesc = `${sec2SelectedBuuCuc.length} bưu cục đã chọn (${sec2SelectedBuuCuc.map(b => b.replace('(LAN) ', '')).join(', ')})`;
     }
@@ -1929,7 +1933,7 @@ export const DailySalaryTab: React.FC = () => {
               </h2>
             </div>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-xl hidden md:block">
-              Quản trị quỹ lương, năng lực lấy hàng LTC, chi phí đơn và thâm niên nhân sự 5 bưu cục khu vực
+              Quản trị quỹ lương, năng lực lấy hàng LTC, chi phí đơn và thâm niên nhân sự 7 bưu cục khu vực
             </p>
           </div>
 
@@ -2096,7 +2100,7 @@ export const DailySalaryTab: React.FC = () => {
               </h3>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Trục tung là 5 Bưu cục khu vực, Trục hoành là các ngày vận hành; bấm vào bưu cục để mở rộng xem thu nhập từng bưu tá
+              Trục tung là 7 Bưu cục khu vực, Trục hoành là các ngày vận hành; bấm vào bưu cục để mở rộng xem thu nhập từng bưu tá
             </p>
           </div>
 
@@ -2222,7 +2226,7 @@ export const DailySalaryTab: React.FC = () => {
                     <div className="text-base sm:text-lg font-black text-orange-400 mt-0.5 truncate" title={`${(regionalMatrixSummary?.totalRegionSalary || 0).toLocaleString('vi-VN')} đ`}>
                       {((regionalMatrixSummary?.totalRegionSalary || 0) / 1e6).toFixed(1)} tr đ
                     </div>
-                    <div className="text-[9.5px] text-slate-400">Toàn bộ 5 Bưu cục</div>
+                    <div className="text-[9.5px] text-slate-400">Toàn bộ 7 Bưu cục</div>
                   </div>
 
                   <div className="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700/60">
@@ -2238,7 +2242,7 @@ export const DailySalaryTab: React.FC = () => {
                     <div className="text-base sm:text-lg font-black text-blue-400 mt-0.5 truncate">
                       {(regionalMatrixSummary?.totalRegionCong || 0).toLocaleString('vi-VN')} công
                     </div>
-                    <div className="text-[9.5px] text-slate-400">Toàn lực lượng 5 BC</div>
+                    <div className="text-[9.5px] text-slate-400">Toàn lực lượng 7 BC</div>
                   </div>
 
                   <div className="bg-slate-800/80 p-2.5 rounded-lg border border-slate-700/60">
@@ -2250,12 +2254,12 @@ export const DailySalaryTab: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Thanh Tỷ Trọng Phân Bổ 5 Bưu Cục */}
+                {/* Thanh Tỷ Trọng Phân Bổ 7 Bưu Cục */}
                 <div className="space-y-1.5 pt-1 border-t border-slate-800">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-bold text-slate-300 uppercase tracking-wider text-[10px] flex items-center gap-1">
                       <Layers className="w-3 h-3 text-orange-400" />
-                      Tỷ Trọng Quỹ Lương 5 Bưu Cục
+                      Tỷ Trọng Quỹ Lương 7 Bưu Cục
                     </span>
                     {focusedMatrixPo !== 'all' && (
                       <button
@@ -2359,9 +2363,9 @@ export const DailySalaryTab: React.FC = () => {
                             ? 'bg-white dark:bg-slate-800 text-orange-600 shadow-xs font-bold'
                             : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
                         }`}
-                        title="Xem đường xu hướng biến động của 5 bưu cục qua các ngày"
+                        title="Xem đường xu hướng biến động của 7 bưu cục qua các ngày"
                       >
-                        <span>5 Bưu cục</span>
+                        <span>7 Bưu cục</span>
                       </button>
                       <button
                         type="button"
@@ -2371,7 +2375,7 @@ export const DailySalaryTab: React.FC = () => {
                             ? 'bg-white dark:bg-slate-800 text-orange-600 shadow-xs font-bold'
                             : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
                         }`}
-                        title="Xem cơ cấu đóng góp quỹ lương của 5 bưu cục từng ngày"
+                        title="Xem cơ cấu đóng góp quỹ lương của 7 bưu cục từng ngày"
                       >
                         <span>Cơ cấu ngày</span>
                       </button>
@@ -2383,7 +2387,7 @@ export const DailySalaryTab: React.FC = () => {
                       onChange={e => setFocusedMatrixPo(e.target.value)}
                       className="bg-slate-50 dark:bg-slate-755 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 text-slate-800 dark:text-slate-200 font-semibold focus:outline-none focus:ring-1 focus:ring-orange-500 text-[11px]"
                     >
-                      <option value="all">Tất cả 5 Bưu cục</option>
+                      <option value="all">Tất cả 7 Bưu cục</option>
                       {PO_ORDER.map(po => (
                         <option key={po} value={po}>
                           {po.replace('(LAN) ', '')}
@@ -2714,7 +2718,7 @@ export const DailySalaryTab: React.FC = () => {
                   Ma Trận Biểu Đồ So Sánh Lương Bưu Cục vs Toàn Khu Vực
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Đối chiếu mặt bằng lương bình quân, cơ cấu chi phí đơn hàng và độ phân hóa nội bộ 5 bưu cục so với Chuẩn Khu vực
+                  Đối chiếu mặt bằng lương bình quân, cơ cấu chi phí đơn hàng và độ phân hóa nội bộ 7 bưu cục so với Chuẩn Khu vực
                 </p>
               </div>
             </div>

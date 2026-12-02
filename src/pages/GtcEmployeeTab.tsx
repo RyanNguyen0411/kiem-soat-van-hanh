@@ -242,11 +242,13 @@ export const GtcEmployeeTab: React.FC = () => {
 
   const poImpactData = useMemo(() => {
     const poList = [
+      '(LAN) Bến Lức',
       '(LAN) Cần Đước 1',
       '(LAN) Cần Giuộc',
       '(LAN) Phước Lý',
       '(LAN) Rạch Kiến',
-      '(LAN) Tầm Vu'
+      '(LAN) Tầm Vu',
+      '(LAN) Tân Tập'
     ];
 
     let regionTotalDon = 0;
@@ -580,7 +582,7 @@ export const GtcEmployeeTab: React.FC = () => {
         benchmarkAnalysis = {
           title: `Hình mẫu hiệu suất & Kiểm soát chất lượng: ${benchmarkPo.shortName}`,
           diagnosis: `Dẫn đầu %GTC toàn khu vực với ${benchmarkPo.gtcRate}% (+${benchmarkPo.deltaGtc}% so với chuẩn KV), đóng góp ${benchmarkPo.totalDon.toLocaleString('vi-VN')} đơn, tỷ lệ tồn chỉ ${((benchmarkPo.tonDong / benchmarkPo.totalDon) * 100).toFixed(1)}%. Năng suất đạt ${benchmarkPo.productivity} đơn/bưu tá.`,
-          action: `Áp dụng checklist kiểm soát ca phát và cơ chế thưởng phạt năng suất của ${benchmarkPo.shortName} cho toàn bộ 5 bưu cục còn lại.`
+          action: `Áp dụng checklist kiểm soát ca phát và cơ chế thưởng phạt năng suất của ${benchmarkPo.shortName} cho toàn bộ 7 bưu cục.`
         };
       }
 
@@ -1006,7 +1008,7 @@ export const GtcEmployeeTab: React.FC = () => {
 
     rows.push([
       'TOÀN KHU VỰC',
-      'Toàn bộ 5 Bưu cục',
+      'Toàn bộ 7 Bưu cục',
       '-',
       '-',
       matrixData.regionTotal.totalDon,
@@ -1440,7 +1442,7 @@ export const GtcEmployeeTab: React.FC = () => {
               </h3>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Nội dung chi tiết 5 bưu cục hiển thị song song bên trái đối chiếu trực quan với biểu đồ Cột & Đường bên phải
+              Nội dung chi tiết 7 bưu cục hiển thị song song bên trái đối chiếu trực quan với biểu đồ Cột & Đường bên phải
             </p>
           </div>
 
@@ -2308,7 +2310,7 @@ export const GtcEmployeeTab: React.FC = () => {
               </h3>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Trục tung là 5 Bưu cục khu vực, Trục hoành là các ngày vận hành; bấm vào bưu cục để mở rộng xem chi tiết từng bưu tá
+              Trục tung là 7 Bưu cục khu vực, Trục hoành là các ngày vận hành; bấm vào bưu cục để mở rộng xem chi tiết từng bưu tá
             </p>
           </div>
 
@@ -2648,7 +2650,7 @@ export const GtcEmployeeTab: React.FC = () => {
                     }}
                     className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-1.5 text-slate-800 dark:text-slate-100 font-semibold focus:ring-1 focus:ring-orange-500 focus:outline-none shadow-2xs cursor-pointer"
                   >
-                    <option value="all">Tất cả bưu cục (5 BC)</option>
+                    <option value="all">Tất cả bưu cục (7 BC)</option>
                     {buuCucOptions.map(b => (
                       <option key={b.value} value={b.value}>{b.label}</option>
                     ))}

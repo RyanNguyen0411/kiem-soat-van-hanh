@@ -377,7 +377,7 @@ export const PostOfficeManagementTab: React.FC = () => {
   }, [accounts, audits]);
 
   // Dữ liệu cho Biểu đồ Cột kết hợp Đường (Combo Chart)
-  // Cột: Số lượt đăng nhập của 5 Bưu cục
+  // Cột: Số lượt đăng nhập của 7 Bưu cục
   // Đường: Tỷ lệ / chỉ số đăng nhập thành công
   const comboChartData = useMemo(() => {
     return OFFICIAL_POST_OFFICES.map(po => {
@@ -704,7 +704,7 @@ export const PostOfficeManagementTab: React.FC = () => {
                 </span>
               </h2>
               <p className="text-xs text-slate-400">
-                Quản trị tài khoản 5 bưu cục, giám sát lượt vào hệ thống, mở khóa 5 lần sai, đổi mật khẩu và phân quyền xem dữ liệu
+                Quản trị tài khoản 7 bưu cục, giám sát lượt vào hệ thống, mở khóa 5 lần sai, đổi mật khẩu và phân quyền xem dữ liệu
               </p>
             </div>
           </div>
@@ -744,7 +744,7 @@ export const PostOfficeManagementTab: React.FC = () => {
           <div className="text-[11px] text-emerald-400 mt-0.5 flex items-center gap-1 font-medium">
             <span>{stats.activeCount} đang hoạt động</span>
             <span>&bull;</span>
-            <span className="text-slate-400">5 Bưu cục</span>
+            <span className="text-slate-400">7 Bưu cục</span>
           </div>
         </div>
 
@@ -1246,7 +1246,7 @@ export const PostOfficeManagementTab: React.FC = () => {
           </div>
         </div>
 
-        {/* Cây phân cấp 5 bưu cục */}
+        {/* Cây phân cấp 7 bưu cục */}
         <div className="space-y-3">
           {OFFICIAL_POST_OFFICES.map(po => {
             const isExpanded = expandedTreePos[po.code] ?? false;

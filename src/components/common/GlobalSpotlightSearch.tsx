@@ -104,7 +104,7 @@ export const GlobalSpotlightSearch: React.FC = () => {
         category: 'feature',
         categoryLabel: 'Báo Cáo Trọng Tâm',
         title: 'Trung Tâm Giám Sát & Bảo Vệ SLA TikTok Shop (TTS)',
-        subTitle: 'Quản trị 4.485 đơn sàn TTS (chiếm 41.0% tồn GLT), ma trận 5 bưu cục và quy trình dọn dẹp đơn khẩn',
+        subTitle: 'Quản trị 4.485 đơn sàn TTS (chiếm 41.0% tồn GLT), ma trận 7 bưu cục và quy trình dọn dẹp đơn khẩn',
         tag: 'Ưu Tiên Số 1',
         tagColor: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border-rose-300',
         targetTab: 'ton_dong_glt',
@@ -182,7 +182,7 @@ export const GlobalSpotlightSearch: React.FC = () => {
         category: 'feature',
         categoryLabel: 'Ma Trận Hiệu Suất',
         title: 'Ma Trận Hiệu Suất GTC Bưu Cục & Chi Tiết Nhân Viên Theo Ngày',
-        subTitle: 'Trục tung 5 bưu cục, trục hoành các ngày vận hành, click mở rộng để xem chi tiết từng bưu tá',
+        subTitle: 'Trục tung 7 bưu cục, trục hoành các ngày vận hành, click mở rộng để xem chi tiết từng bưu tá',
         tag: 'Năng Suất Bưu Tá',
         tagColor: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-300',
         targetTab: 'gtc_nhan_vien',
@@ -206,13 +206,13 @@ export const GlobalSpotlightSearch: React.FC = () => {
         id: 'feat-gtc-po',
         category: 'feature',
         categoryLabel: 'Phân Hệ Bưu Cục',
-        title: 'Phân Hệ GTC Bưu Cục (5 Bưu Cục Long An)',
+        title: 'Phân Hệ GTC Bưu Cục (7 Bưu Cục Long An)',
         subTitle: 'Quản trị sản lượng Volume, SLĐ Gán, GTC, tỷ lệ chuyển trả, Hàng mới ca 1, ca 2 và hàng tồn',
-        tag: '5 Bưu Cục',
+        tag: '7 Bưu Cục',
         tagColor: 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300 border-orange-300',
         targetTab: 'gtc_buu_cuc',
         destinationLabel: 'Tab: GTC Bưu Cục',
-        rawText: removeVietnameseAccents('phan he gtc buu cuc volume gan gtc chuyen tra leadtime 5 buu cuc')
+        rawText: removeVietnameseAccents('phan he gtc buu cuc volume gan gtc chuyen tra leadtime 7 buu cuc')
       },
       {
         id: 'feat-salary',
@@ -279,7 +279,7 @@ export const GlobalSpotlightSearch: React.FC = () => {
         category: 'feature',
         categoryLabel: 'Executive Dashboard',
         title: 'Phân Hệ Tổng Quan Điều Hành Khu Vực (Overview BI)',
-        subTitle: 'Bức tranh toàn cảnh KPIs, Radar cảnh báo rủi ro, phân bổ sản lượng 5 bưu cục khu vực Long An',
+        subTitle: 'Bức tranh toàn cảnh KPIs, Radar cảnh báo rủi ro, phân bổ sản lượng 7 bưu cục khu vực Long An',
         tag: 'Executive BI',
         tagColor: 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300 border-orange-300',
         targetTab: 'overview',
@@ -287,7 +287,7 @@ export const GlobalSpotlightSearch: React.FC = () => {
         rawText: removeVietnameseAccents('tong quan overview bi executive kpis radar canh bao dieu hanh')
       },
 
-      // B. 5 Bưu cục trọng điểm
+      // B. 7 Bưu cục trọng điểm
       {
         id: 'po-rk',
         category: 'post_office',
@@ -347,6 +347,30 @@ export const GlobalSpotlightSearch: React.FC = () => {
         targetTab: 'gtc_buu_cuc',
         destinationLabel: 'Tab: GTC Bưu Cục ➔ (LAN) Cần Đước 1',
         rawText: removeVietnameseAccents('lan can duoc 1 can duoc cd cd1 23220000 2278 buu cuc can duoc 1')
+      },
+      {
+        id: 'po-tt',
+        category: 'post_office',
+        categoryLabel: 'Bưu Cục',
+        title: 'Bưu Cục: (LAN) Tân Tập',
+        subTitle: 'Mã BC: 23082000 • Bưu cục khu vực Long An (ĐNB) • Giám sát GTC, tồn đọng GLT/LC & nhân sự',
+        tag: 'Bưu Cục Mới',
+        tagColor: 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border-teal-300',
+        targetTab: 'gtc_buu_cuc',
+        destinationLabel: 'Tab: GTC Bưu Cục ➔ (LAN) Tân Tập',
+        rawText: removeVietnameseAccents('lan tan tap tan tap tt 23082000 buu cuc tan tap')
+      },
+      {
+        id: 'po-bl',
+        category: 'post_office',
+        categoryLabel: 'Bưu Cục',
+        title: 'Bưu Cục: (LAN) Bến Lức',
+        subTitle: 'Mã BC: 20665000 • Bưu cục khu vực Long An (ĐNB) • Giám sát GTC, tồn đọng GLT/LC & nhân sự',
+        tag: 'Bưu Cục Mới',
+        tagColor: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300 border-yellow-300',
+        targetTab: 'gtc_buu_cuc',
+        destinationLabel: 'Tab: GTC Bưu Cục ➔ (LAN) Bến Lức',
+        rawText: removeVietnameseAccents('lan ben luc ben luc bl 20665000 buu cuc ben luc')
       },
 
       // C. Sàn TMĐT & Nhóm Khách Hàng
@@ -656,7 +680,7 @@ export const GlobalSpotlightSearch: React.FC = () => {
                 { key: 'all', label: 'Tất cả' },
                 { key: 'feature', label: 'Báo cáo & Tính năng' },
                 { key: 'employee', label: 'Bưu tá (73 NV)' },
-                { key: 'post_office', label: 'Bưu cục (5 BC)' },
+                { key: 'post_office', label: 'Bưu cục (7 BC)' },
                 { key: 'customer', label: 'Sàn & Khách hàng' },
                 { key: 'order', label: 'Mã Vận Đơn' }
               ].map(cat => (

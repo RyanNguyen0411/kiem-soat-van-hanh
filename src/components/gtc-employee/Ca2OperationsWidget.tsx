@@ -1151,7 +1151,7 @@ export const Ca2OperationsWidget: React.FC<Ca2OperationsWidgetProps> = ({
             </p>
           </div>
 
-          {/* Chế độ xem: Theo Ngày hoặc Theo 5 Bưu Cục */}
+          {/* Chế độ xem: Theo Ngày hoặc Theo 7 Bưu Cục */}
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             <div className="flex items-center bg-slate-100 dark:bg-slate-700 p-0.5 rounded-md text-[10.5px] font-semibold">
               <button
@@ -1175,10 +1175,10 @@ export const Ca2OperationsWidget: React.FC<Ca2OperationsWidgetProps> = ({
                     ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs font-bold'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900'
                 }`}
-                title="Xem so sánh mức độ chênh lệch Gán vs Vol của 5 bưu cục"
+                title="Xem so sánh mức độ chênh lệch Gán vs Vol của 7 bưu cục"
               >
                 <Building2 className="w-3 h-3" />
-                <span>Theo 5 Bưu Cục</span>
+                <span>Theo 7 Bưu Cục</span>
               </button>
             </div>
 
@@ -1431,7 +1431,7 @@ export const Ca2OperationsWidget: React.FC<Ca2OperationsWidgetProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-[10.5px] sm:text-[11px] font-black text-slate-800 dark:text-slate-200 uppercase tracking-tight">
-                {matrixCa2ViewMode === 'by_date' ? 'Diễn Biến Volume, Gán, GTC & Mức Độ Chênh Lệch Qua Các Ngày' : 'So Sánh Sức Chứa Volume, Gán & Tỷ Lệ Giải Phóng Hàng Giữa 5 Bưu Cục'}
+                {matrixCa2ViewMode === 'by_date' ? 'Diễn Biến Volume, Gán, GTC & Mức Độ Chênh Lệch Qua Các Ngày' : 'So Sánh Sức Chứa Volume, Gán & Tỷ Lệ Giải Phóng Hàng Giữa 7 Bưu Cục'}
               </span>
               <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800">
                 Mục tiêu ca: Độ phủ NV ≥ 70% • Tỷ lệ gán ≥ 50% Vol
@@ -1704,7 +1704,7 @@ export const Ca2OperationsWidget: React.FC<Ca2OperationsWidgetProps> = ({
                   BẢNG TỔNG HỢP CHỈ SỐ VẬN HÀNH HÀNG MỚI CA 2 &amp; ĐỘ PHỦ THEO BƯU CỤC
                 </h3>
                 <span className="px-1.5 py-0.2 rounded-full text-[8.5px] font-black bg-white/25 text-white backdrop-blur-sm border border-white/30 uppercase tracking-wider">
-                  5 Bưu Cục Khu Vực
+                  7 Bưu Cục Khu Vực
                 </span>
               </div>
               <p className="text-[10px] text-orange-100 font-normal mt-0.2 hidden sm:block">

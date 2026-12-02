@@ -760,7 +760,7 @@ export const BacklogGltTab: React.FC = () => {
                       type="button"
                       onClick={() => window.dispatchEvent(new CustomEvent('open-telegram-report', { detail: { reportType: 'glt' } }))}
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#229ED9] hover:bg-[#1e8ec3] text-white font-extrabold text-[11px] shadow-sm transition-all cursor-pointer whitespace-nowrap active:scale-95 border border-[#229ED9]/50"
-                      title="Xuất và gửi báo cáo Telegram Tồn Đọng 120h & 192h cho 5 bưu cục"
+                      title="Xuất và gửi báo cáo Telegram Tồn Đọng 120h & 192h cho 7 bưu cục"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>Báo Cáo Tele GLT</span>
@@ -1718,7 +1718,7 @@ export const BacklogGltTab: React.FC = () => {
             </div>
           </div>
 
-          {/* Bảng Ma Trận Cảnh Báo SLA TikTok Shop Theo 5 Bưu Cục (Fit 100%, không thanh trượt ngang, số in đậm) */}
+          {/* Bảng Ma Trận Cảnh Báo SLA TikTok Shop Theo 7 Bưu Cục (Fit 100%, không thanh trượt ngang, số in đậm) */}
           <div className="overflow-hidden rounded-xl border border-purple-200 dark:border-purple-800/80 bg-white dark:bg-slate-800 shadow-2xs">
             <table className="w-full text-left border-collapse text-[11px] sm:text-xs">
               <thead className="bg-purple-100/70 dark:bg-purple-950/60 text-purple-950 dark:text-purple-200 border-b border-purple-200 dark:border-purple-800 font-bold">

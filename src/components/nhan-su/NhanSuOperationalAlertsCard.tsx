@@ -49,15 +49,17 @@ export const NhanSuOperationalAlertsCard: React.FC<NhanSuOperationalAlertsCardPr
   // Sub-tab: Cảnh báo gán/giao thấp vs Cảnh báo nhân viên OFF
   const [activeSubTab, setActiveSubTab] = useState<'low_assign' | 'off_alert'>('low_assign');
 
-  // Danh sách 5 bưu cục chuẩn hóa của khu vực (hoặc duy nhất bưu cục nếu là nhân viên phân hệ)
+  // Danh sách 7 bưu cục chuẩn hóa của khu vực (hoặc duy nhất bưu cục nếu là nhân viên phân hệ)
   const standardPostOffices = useMemo(() => {
     if (isStaff && assignedPo) return [assignedPo];
     return [
+      '(LAN) Bến Lức',
       '(LAN) Cần Đước 1',
       '(LAN) Cần Giuộc',
       '(LAN) Phước Lý',
       '(LAN) Rạch Kiến',
-      '(LAN) Tầm Vu'
+      '(LAN) Tầm Vu',
+      '(LAN) Tân Tập'
     ];
   }, [isStaff, assignedPo]);
 
@@ -862,7 +864,7 @@ export const NhanSuOperationalAlertsCard: React.FC<NhanSuOperationalAlertsCardPr
                   ) : (
                     <Square className="w-3 h-3" />
                   )}
-                  <span>Tất cả 5 bưu cục</span>
+                  <span>Tất cả 7 bưu cục</span>
                 </button>
 
                 {/* Các bưu cục chi tiết */}

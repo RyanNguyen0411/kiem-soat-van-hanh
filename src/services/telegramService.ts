@@ -390,14 +390,16 @@ export async function sendPhotoToTelegram(
 }
 
 /**
- * 5 Bưu cục chính thức của Khu vực Long An
+ * 7 Bưu cục chính thức của Khu vực Long An
  */
 export const LONG_AN_POST_OFFICES = [
+  { name: '(LAN) Bến Lức', code: '20665000' },
   { name: '(LAN) Cần Đước 1', code: '23220000' },
   { name: '(LAN) Cần Giuộc', code: '21529000' },
   { name: '(LAN) Phước Lý', code: '22849000' },
   { name: '(LAN) Rạch Kiến', code: '22206000' },
-  { name: '(LAN) Tầm Vu', code: '21710000' }
+  { name: '(LAN) Tầm Vu', code: '21710000' },
+  { name: '(LAN) Tân Tập', code: '23082000' }
 ];
 
 /**
@@ -591,7 +593,7 @@ export function buildGltTelegramReports(tonDongGlt: BacklogGltRecord[]): GltBran
 }
 
 /**
- * Xây dựng báo cáo Telegram CHUYÊN BIỆT RIÊNG cho nhóm đơn hàng 192h (> 8 ngày) cho 5 bưu cục
+ * Xây dựng báo cáo Telegram CHUYÊN BIỆT RIÊNG cho nhóm đơn hàng 192h (> 8 ngày) cho 7 bưu cục
  * - Quét các đơn hàng vượt mốc 192h khẩn cấp nhất, bắt buộc xử lý triệt để trong ngày
  * - Phân rõ nhóm chưa có chuyến đi và đã có chuyến đi
  * - Mỗi mã đơn hiển thị rõ mã vận đơn, khách hàng, giờ tồn, địa bàn

@@ -302,7 +302,9 @@ export const OFFICIAL_POST_OFFICES: Record<string, { code: string; name: string 
   TAM_VU: { code: '21710000', name: '(LAN) Tầm Vu' },
   PHUOC_LY: { code: '22849000', name: '(LAN) Phước Lý' },
   CAN_GIUOC: { code: '21529000', name: '(LAN) Cần Giuộc' },
-  CAN_DUOC_1: { code: '23220000', name: '(LAN) Cần Đước 1' }
+  CAN_DUOC_1: { code: '23220000', name: '(LAN) Cần Đước 1' },
+  TAN_TAP: { code: '23082000', name: '(LAN) Tân Tập' },
+  BEN_LUC: { code: '20665000', name: '(LAN) Bến Lức' }
 };
 
 interface RegistryEntry {
@@ -370,6 +372,22 @@ const cdHistoricalEntry: RegistryEntry = {
   historicalName: '(LAN) Cần Đước'
 };
 ['2278', '(LAN) Cần Đước', 'Cần Đước', 'LAN Cần Đước', '2278 - (LAN) Cần Đước'].forEach(a => registerAlias(a, cdHistoricalEntry));
+
+// 7. Tân Tập (23082000)
+const ttEntry: RegistryEntry = {
+  standardCode: '23082000',
+  standardName: '(LAN) Tân Tập',
+  isHistorical: false
+};
+['23082000', '(LAN) Tân Tập', 'Tân Tập', 'LAN Tân Tập', '23082000 - (LAN) Tân Tập', '23082000- (LAN) Tân Tập'].forEach(a => registerAlias(a, ttEntry));
+
+// 8. Bến Lức (20665000)
+const blEntry: RegistryEntry = {
+  standardCode: '20665000',
+  standardName: '(LAN) Bến Lức',
+  isHistorical: false
+};
+['20665000', '(LAN) Bến Lức', 'Bến Lức', 'LAN Bến Lức', '20665000 - (LAN) Bến Lức', '20665000- (LAN) Bến Lức'].forEach(a => registerAlias(a, blEntry));
 
 /**
  * Looks up post office with zero wide substring matching.

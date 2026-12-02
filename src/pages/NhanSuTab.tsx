@@ -558,7 +558,7 @@ export const NhanSuTab: React.FC = () => {
               </span>
             </div>
             <div className="mt-0.5 text-[10px] text-slate-400 truncate">
-              {selectedBuuCuc === 'all' ? '5 bưu cục • Zone Tây Ninh' : selectedBuuCuc}
+              {selectedBuuCuc === 'all' ? '7 bưu cục • Zone Tây Ninh' : selectedBuuCuc}
             </div>
           </div>
 
@@ -923,7 +923,7 @@ export const NhanSuTab: React.FC = () => {
           </div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 text-xs font-bold bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800 rounded-lg">
-              {isStaff ? (assignedPo || selectedBuuCuc) : (selectedBuuCuc === 'all' ? 'Toàn bộ 5 bưu cục Long An' : selectedBuuCuc)}
+              {isStaff ? (assignedPo || selectedBuuCuc) : (selectedBuuCuc === 'all' ? 'Toàn bộ 7 bưu cục Long An' : selectedBuuCuc)}
             </span>
           </div>
         </div>
@@ -1058,7 +1058,7 @@ export const NhanSuTab: React.FC = () => {
                                     </span>
                                   </h4>
                                   <p className="text-[11px] text-slate-500 mt-0.5">
-                                    Khung thâm niên: <b>{g.range}</b> &bull; Mức độ ổn định: <b className="text-purple-600 dark:text-purple-400">{g.risk}</b> &bull; Phạm vi: <b>{isStaff ? (assignedPo || selectedBuuCuc) : (selectedBuuCuc === 'all' ? 'Toàn bộ 5 bưu cục Long An' : selectedBuuCuc)}</b>
+                                    Khung thâm niên: <b>{g.range}</b> &bull; Mức độ ổn định: <b className="text-purple-600 dark:text-purple-400">{g.risk}</b> &bull; Phạm vi: <b>{isStaff ? (assignedPo || selectedBuuCuc) : (selectedBuuCuc === 'all' ? 'Toàn bộ 7 bưu cục Long An' : selectedBuuCuc)}</b>
                                   </p>
                                 </div>
                               </div>

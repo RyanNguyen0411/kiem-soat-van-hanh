@@ -211,7 +211,7 @@ export const ReturnRateTab: React.FC = () => {
             và <b>chưa có bản ghi số liệu (0 dòng dữ liệu)</b>.
           </p>
           <p className="text-emerald-700 dark:text-emerald-300 font-medium pt-0.5">
-            ✓ <b>Giải pháp hỗ trợ vận hành:</b> Hệ thống tự động trích xuất trường <b>"% Chuyển trả"</b> từ Sheet <b>"GTC Bưu cục"</b> để Area Manager theo dõi liên tục tỷ lệ chuyển trả của 5 bưu cục mà không bị gián đoạn công tác điều hành.
+            ✓ <b>Giải pháp hỗ trợ vận hành:</b> Hệ thống tự động trích xuất trường <b>"% Chuyển trả"</b> từ Sheet <b>"GTC Bưu cục"</b> để Area Manager theo dõi liên tục tỷ lệ chuyển trả của 7 bưu cục mà không bị gián đoạn công tác điều hành.
           </p>
         </div>
       </div>

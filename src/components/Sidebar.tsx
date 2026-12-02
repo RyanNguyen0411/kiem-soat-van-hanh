@@ -104,9 +104,9 @@ export const Sidebar: React.FC = () => {
         {
           id: 'gtc_buu_cuc',
           label: 'GTC Bưu Cục',
-          subLabel: isStaff ? 'Hiệu suất bưu cục' : 'Hiệu suất 5 bưu cục',
+          subLabel: isStaff ? 'Hiệu suất bưu cục' : 'Hiệu suất 7 bưu cục',
           icon: Building2,
-          badge: isStaff ? '1 BC' : '5 BC',
+          badge: isStaff ? '1 BC' : '7 BC',
           badgeColor: 'bg-slate-700 text-slate-200'
         },
         {
@@ -419,7 +419,7 @@ export const Sidebar: React.FC = () => {
           {!isSidebarCollapsed && (
             <div className="p-2.5 text-[10px] text-slate-400">
               <div className="flex items-center justify-between font-medium">
-                <span>{isStaff ? (currentUser?.assignedPostOffice || 'Phân hệ bưu cục') : 'Khu vực: 5 Bưu cục'}</span>
+                <span>{isStaff ? (currentUser?.assignedPostOffice || 'Phân hệ bưu cục') : 'Khu vực: 7 Bưu cục'}</span>
                 <span className="text-emerald-400 font-bold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                   Trực tuyến

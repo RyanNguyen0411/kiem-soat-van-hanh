@@ -54,14 +54,14 @@ export const ExecutiveBreadcrumbBar: React.FC = () => {
       categoryShort: 'Vận Hành',
       categoryIcon: LayoutDashboard,
       icon: LayoutDashboard,
-      subTitle: 'Trung tâm chỉ huy điều hành vĩ mô & cảnh báo trọng yếu 5 bưu cục Long An',
+      subTitle: 'Trung tâm chỉ huy điều hành vĩ mô & cảnh báo trọng yếu 7 bưu cục Long An',
       badge: 'BI Center',
       badgeColor: 'bg-orange-600 text-white',
       accentGradient: 'from-orange-500/20 via-amber-500/10 to-transparent border-orange-500/30',
       siblings: [
         { id: 'overview', label: 'Tổng Quan' },
         { id: 'bao_cao_gtc_bc', label: 'Báo Cáo Ngày', badge: 'Live' },
-        { id: 'gtc_buu_cuc', label: 'GTC Bưu Cục', badge: '5 BC' },
+        { id: 'gtc_buu_cuc', label: 'GTC Bưu Cục', badge: '7 BC' },
         { id: 'gtc_nhan_vien', label: 'GTC Bưu Tá', badge: `${uniqueCouriers} NV` }
       ]
     },
@@ -91,7 +91,7 @@ export const ExecutiveBreadcrumbBar: React.FC = () => {
       categoryIcon: LayoutDashboard,
       icon: Building2,
       subTitle: 'So sánh hiệu suất giao thành công, tỷ lệ gán và ngày trũng trong tuần',
-      badge: '5 Bưu Cục',
+      badge: '7 Bưu Cục',
       badgeColor: 'bg-blue-600 text-white',
       accentGradient: 'from-blue-500/20 via-indigo-500/10 to-transparent border-blue-500/30',
       siblings: [
@@ -228,13 +228,13 @@ export const ExecutiveBreadcrumbBar: React.FC = () => {
       categoryShort: 'Quản Trị Bưu Cục',
       categoryIcon: ShieldCheck,
       icon: ShieldCheck,
-      subTitle: 'Quản lý tài khoản 5 bưu cục, khóa 5 lần sai, cấp đổi mật khẩu & cây sơ đồ phân quyền dữ liệu',
+      subTitle: 'Quản lý tài khoản 7 bưu cục, khóa 5 lần sai, cấp đổi mật khẩu & cây sơ đồ phân quyền dữ liệu',
       badge: 'Bảo Mật',
       badgeColor: 'bg-emerald-600 text-white',
       accentGradient: 'from-emerald-500/20 via-teal-500/10 to-transparent border-emerald-500/30',
       siblings: [
         { id: 'overview', label: 'Tổng Quan' },
-        { id: 'quan_ly_buu_cuc', label: 'Phân Hệ Bưu Cục', badge: '5 BC' }
+        { id: 'quan_ly_buu_cuc', label: 'Phân Hệ Bưu Cục', badge: '7 BC' }
       ]
     }
   };
@@ -279,7 +279,7 @@ export const ExecutiveBreadcrumbBar: React.FC = () => {
                   detail: { reportType: activeTab === 'ton_dong_glt' ? 'glt' : 'lc' } 
                 }))}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#229ED9] hover:bg-[#1e8ec3] text-white text-[11px] font-bold shadow-2xs transition-all cursor-pointer border border-[#229ED9]/50"
-                title="Bắn báo cáo Telegram 5 bưu cục"
+                title="Bắn báo cáo Telegram 7 bưu cục"
               >
                 <Send className="w-3.5 h-3.5 text-white" />
                 <span>{activeTab === 'ton_dong_glt' ? 'Báo Cáo Telegram' : 'Báo Cáo Telegram LC'}</span>

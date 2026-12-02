@@ -32,7 +32,7 @@ export interface UserOnlineStatus {
   ip?: string;
 }
 
-// Danh sách user chính thức 5 bưu cục Long An
+// Danh sách user chính thức 7 bưu cục Long An
 const OFFICIAL_STAFF_USERS = [
   { username: '3071323', postOffice: '(LAN) Rạch Kiến', postOfficeCode: '22206000', displayName: 'NV Rạch Kiến (3071323)' },
   { username: '3175777', postOffice: '(LAN) Tầm Vu', postOfficeCode: '21710000', displayName: 'NV Tầm Vu (3175777)' },
@@ -46,7 +46,9 @@ const OFFICIAL_STAFF_USERS = [
   { username: '21710000', postOffice: '(LAN) Tầm Vu', postOfficeCode: '21710000', displayName: 'BC Tầm Vu' },
   { username: '22849000', postOffice: '(LAN) Phước Lý', postOfficeCode: '22849000', displayName: 'BC Phước Lý' },
   { username: '23220000', postOffice: '(LAN) Cần Đước 1', postOfficeCode: '23220000', displayName: 'BC Cần Đước 1' },
-  { username: '21529000', postOffice: '(LAN) Cần Giuộc', postOfficeCode: '21529000', displayName: 'BC Cần Giuộc' }
+  { username: '21529000', postOffice: '(LAN) Cần Giuộc', postOfficeCode: '21529000', displayName: 'BC Cần Giuộc' },
+  { username: '23082000', postOffice: '(LAN) Tân Tập', postOfficeCode: '23082000', displayName: 'BC Tân Tập' },
+  { username: '20665000', postOffice: '(LAN) Bến Lức', postOfficeCode: '20665000', displayName: 'BC Bến Lức' }
 ];
 
 function formatDateTime(ts: number): { dateStr: string; timeStr: string; fullStr: string } {

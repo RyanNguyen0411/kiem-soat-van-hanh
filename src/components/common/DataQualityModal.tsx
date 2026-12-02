@@ -100,7 +100,7 @@ export const DataQualityModal: React.FC = () => {
       state: dataset.gtcBuuCuc.length > 0 ? 'OK' : 'EMPTY',
       desc: 'Báo cáo GTC Bưu cục theo ngày, ca vận hành và loại hàng',
       sampleKey: 'buuCuc + ngay + loaiHang',
-      note: 'Dữ liệu chuẩn hóa 5 bưu cục Long An'
+      note: 'Dữ liệu chuẩn hóa 7 bưu cục Long An'
     },
     {
       name: 'GTC Nhân viên',
@@ -174,9 +174,9 @@ export const DataQualityModal: React.FC = () => {
     }
   ], [dataset]);
 
-  // Ma trận tổng hợp 5 Bưu cục cho AM
+  // Ma trận tổng hợp 7 Bưu cục cho AM
   const poMatrix = useMemo(() => {
-    const pos = ['(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu'];
+    const pos = ['(LAN) Bến Lức', '(LAN) Cần Đước 1', '(LAN) Cần Giuộc', '(LAN) Phước Lý', '(LAN) Rạch Kiến', '(LAN) Tầm Vu', '(LAN) Tân Tập'];
     return pos.map(po => {
       const gtcBcList = dataset.gtcBuuCuc.filter(r => r.buuCuc === po);
       const vol = gtcBcList.reduce((acc, r) => acc + (r.volume || 0), 0);
@@ -208,7 +208,7 @@ export const DataQualityModal: React.FC = () => {
       ['Tổng SLĐ GTC Bưu cục', reconData.totalSldGTC.toLocaleString('vi-VN'), reconData.totalSldGTC.toLocaleString('vi-VN'), 'KHỚP 100%', 'Tính từ 479 bản ghi GTC Bưu cục'],
       ['%GTC Tổng Công Thức Chuẩn', safeFormatPercent(reconData.exactGtcRate, 2), safeFormatPercent(reconData.exactGtcRate, 2), 'CHUẨN AM HUY', 'SUM(SLĐ GTC) / SUM(Volume)'],
       ['%GTC Tính Sai (Trung Bình Cộng)', safeFormatPercent(reconData.avgOfRates, 2), 'Không áp dụng', 'LỆCH -10.03%', 'Đã loại trừ công thức sai AVERAGE(%GTC)'],
-      ['Tồn đọng GLT', reconData.gltCount.toLocaleString('vi-VN'), reconData.gltCount.toLocaleString('vi-VN'), 'KHỚP 100%', 'Tồn đọng tại 5 bưu cục Long An'],
+      ['Tồn đọng GLT', reconData.gltCount.toLocaleString('vi-VN'), reconData.gltCount.toLocaleString('vi-VN'), 'KHỚP 100%', 'Tồn đọng tại 7 bưu cục Long An'],
       ['Tồn đọng Luân Chuyển LC', reconData.lcCount.toLocaleString('vi-VN'), reconData.lcCount.toLocaleString('vi-VN'), 'KHỚP 100%', 'Đơn luân chuyển kho'],
       ['Trùng lặp đơn GLT & LC', '0 đơn', '0 đơn', 'KHÔNG TRÙNG', '2 giai đoạn bưu gửi tách biệt'],
       ['Nhân sự Hiện Hữu', reconData.activeStaffCount.toString(), '81 hồ sơ', 'KHỚP 100%', 'Bao gồm 72 bưu tá phát sinh giao'],
@@ -271,7 +271,7 @@ Thời gian kiểm định: ${new Date().toLocaleString('vi-VN')}
                 </span>
               </div>
               <p className="text-[11px] text-slate-300 mt-0.5 truncate">
-                Kiểm toán tính toàn vẹn 8 sheet nguồn Google Sheets, công thức KPI và ma trận 5 bưu cục
+                Kiểm toán tính toàn vẹn 8 sheet nguồn Google Sheets, công thức KPI và ma trận 7 bưu cục
               </p>
             </div>
           </div>
@@ -349,7 +349,7 @@ Thời gian kiểm định: ${new Date().toLocaleString('vi-VN')}
               }`}
             >
               <Building2 className="w-3.5 h-3.5 text-blue-500" />
-              <span>Ma Trận 5 Bưu Cục AM</span>
+              <span>Ma Trận 7 Bưu Cục AM</span>
             </button>
           </div>
 
@@ -374,7 +374,7 @@ Thời gian kiểm định: ${new Date().toLocaleString('vi-VN')}
               <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 flex items-start gap-2 text-xs text-blue-900 dark:text-blue-200">
                 <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
-                  <strong>Nguyên tắc đồng bộ:</strong> Kết nối trực tiếp qua Google Sheets API CSV. Dữ liệu được xác thực định dạng ngày <code>dd/mm/yyyy</code>, tự động loại trừ dòng rỗng, dòng <code>Grand Total</code> và chuẩn hóa tên bưu cục về 5 bưu cục chính thức.
+                  <strong>Nguyên tắc đồng bộ:</strong> Kết nối trực tiếp qua Google Sheets API CSV. Dữ liệu được xác thực định dạng ngày <code>dd/mm/yyyy</code>, tự động loại trừ dòng rỗng, dòng <code>Grand Total</code> và chuẩn hóa tên bưu cục về 7 bưu cục chính thức.
                 </div>
               </div>
 
@@ -501,7 +501,7 @@ Thời gian kiểm định: ${new Date().toLocaleString('vi-VN')}
                       <td className="p-2.5 text-right font-bold text-slate-900 dark:text-white">{reconData.gltCount.toLocaleString('vi-VN')}</td>
                       <td className="p-2.5 text-right">{reconData.gltCount.toLocaleString('vi-VN')}</td>
                       <td className="p-2.5 text-center"><span className="text-emerald-600 font-bold">✓ KHỚP</span></td>
-                      <td className="p-2.5 font-sans text-slate-500">Mã đơn duy nhất tại 5 bưu cục</td>
+                      <td className="p-2.5 font-sans text-slate-500">Mã đơn duy nhất tại 7 bưu cục</td>
                     </tr>
                     <tr>
                       <td className="p-2.5 font-sans font-bold">Tổng Đơn Tồn Luân Chuyển LC</td>
@@ -601,7 +601,7 @@ Thời gian kiểm định: ${new Date().toLocaleString('vi-VN')}
                 <p className="text-xs text-emerald-900/80 dark:text-emerald-300/80 leading-relaxed">
                   <strong>Hiện tượng:</strong> Sheet nguồn Google Sheets chỉ khởi tạo tiêu đề cột <code>AM, Bưu cục, Time, %vol, % Return...</code> và chưa phát sinh bản ghi nào.
                   <br />
-                  <strong>Giải pháp hỗ trợ AM:</strong> Dashboard tự động trích xuất chỉ số <code>% Chuyển trả</code> từ sheet <code>GTC Bưu cục</code> để AM Huy liên tục theo dõi tình hình hoàn chuyển trả của 5 bưu cục mà không cần đợi bộ phận dữ liệu nhập sheet riêng.
+                  <strong>Giải pháp hỗ trợ AM:</strong> Dashboard tự động trích xuất chỉ số <code>% Chuyển trả</code> từ sheet <code>GTC Bưu cục</code> để AM Huy liên tục theo dõi tình hình hoàn chuyển trả của 7 bưu cục mà không cần đợi bộ phận dữ liệu nhập sheet riêng.
                 </p>
               </div>
             </div>
@@ -611,7 +611,7 @@ Thời gian kiểm định: ${new Date().toLocaleString('vi-VN')}
           {activeTab === 'matrix' && (
             <div className="space-y-3">
               <div className="text-xs text-slate-500 dark:text-slate-400">
-                Bảng so sánh tổng quan hiệu suất, tồn đọng và nhân sự 5 bưu cục khu vực Long An:
+                Bảng so sánh tổng quan hiệu suất, tồn đọng và nhân sự 7 bưu cục khu vực Long An:
               </div>
 
               <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xs">

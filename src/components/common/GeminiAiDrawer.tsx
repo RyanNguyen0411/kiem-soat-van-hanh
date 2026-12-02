@@ -202,7 +202,7 @@ export const GeminiAiDrawer: React.FC = () => {
   const [showKeyConfig, setShowKeyConfig] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Tin nhắn mở đầu chuẩn hóa cho AM Huy (ĐNB) với 5 bưu cục chính thức
+  // Tin nhắn mở đầu chuẩn hóa cho AM Huy (ĐNB) với 7 bưu cục chính thức
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     {
       id: 'welcome-msg',
@@ -212,7 +212,7 @@ export const GeminiAiDrawer: React.FC = () => {
 Tôi là **GHN Gemini AI Area Copilot** - Cố vấn Trưởng Vận Hành Cấp Cao của khu vực Long An.
 
 Dữ liệu thời gian thực đã được nạp sẵn sàng:
-- **5 Bưu cục chính thức:** (LAN) Cần Đước 1, (LAN) Cần Giuộc, (LAN) Phước Lý, (LAN) Rạch Kiến, (LAN) Tầm Vu.
+- **7 Bưu cục chính thức:** (LAN) Bến Lức, (LAN) Cần Đước 1, (LAN) Cần Giuộc, (LAN) Phước Lý, (LAN) Rạch Kiến, (LAN) Tầm Vu, (LAN) Tân Tập.
 - **81 Nhân sự:** Gồm bưu tá giao (NVPTTT), nhân viên chuyên lấy hàng tại Rạch Kiến (Võ Hoàng Phúc & Lương Tuấn Minh) và nhân viên xử lý kho tại Tầm Vu (Trần Trọng Phú).
 - **10.928 Đơn tồn GLT:** Sàn TikTok Shop ~4.485 đơn (41%), Shopee ~4.082 đơn (37.4%), 167 đơn quá hạn > 120h.
 - **284 Đơn tồn Luân chuyển (LC).**
@@ -343,7 +343,7 @@ AM Huy cần tôi đưa ra góc nhìn phân tích điểm nghẽn, kế hoạch 
         id: `welcome-${Date.now()}`,
         sender: 'gemini',
         timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
-        text: `### 🔄 PHIÊN TƯ VẤN ĐÃ ĐƯỢC LÀM MỚI\nTôi đã sẵn sàng đồng hành cùng **AM Huy (ĐNB)** giải quyết các bài toán vận hành tiếp theo trên 5 bưu cục Long An.`
+        text: `### 🔄 PHIÊN TƯ VẤN ĐÃ ĐƯỢC LÀM MỚI\nTôi đã sẵn sàng đồng hành cùng **AM Huy (ĐNB)** giải quyết các bài toán vận hành tiếp theo trên 7 bưu cục Long An.`
       }
     ]);
   };
@@ -578,7 +578,7 @@ AM Huy cần tôi đưa ra góc nhìn phân tích điểm nghẽn, kế hoạch 
                         <span>Gemini AI đang phân tích dữ liệu chuyên sâu...</span>
                       </div>
                       <p className="text-[10.5px] text-slate-500 dark:text-slate-400">
-                        Đang đối chiếu 5 bưu cục, 81 nhân sự và 10.928 vận đơn tồn để đưa ra khuyến nghị thực thi chuẩn xác.
+                        Đang đối chiếu 7 bưu cục, nhân sự và vận đơn tồn để đưa ra khuyến nghị thực thi chuẩn xác.
                       </p>
                     </div>
                   </div>

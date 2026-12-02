@@ -91,7 +91,7 @@ export const ExecutiveDirectoryModal: React.FC = () => {
       id: 'van_hanh',
       name: '1. VẬN HÀNH & HIỆU SUẤT GTC',
       shortName: 'Vận Hành & GTC',
-      description: 'Giám sát sản lượng, tỷ lệ giao thành công (GTC >= 92%), ca đi và hiệu suất 5 bưu cục',
+      description: 'Giám sát sản lượng, tỷ lệ giao thành công (GTC >= 92%), ca đi và hiệu suất 7 bưu cục',
       accentColor: 'border-orange-500',
       badgeBg: 'bg-orange-500/15',
       badgeText: 'text-orange-600 dark:text-orange-400',
@@ -106,20 +106,20 @@ export const ExecutiveDirectoryModal: React.FC = () => {
           icon: LayoutDashboard,
           badge: 'BI Center',
           badgeColor: 'bg-orange-600 text-white',
-          countLabel: '5 Bưu Cục',
+          countLabel: '7 Bưu Cục',
           subFeatures: [
             { id: 'ov-alert', name: 'Cảnh Báo Vận Hành Trọng Yếu AM', description: 'Điểm nóng bưu cục, đơn tồn khẩn cấp >120h, nhân viên hiệu suất thấp', highlight: true },
             { id: 'ov-kpi', name: '5 Chỉ Số Đo Lường Vận Hành (KPI)', description: 'Sản lượng, Gán đơn, Tỷ lệ GTC (Target >= 92%), Tỷ lệ gán, Volume Ca 2' },
             { id: 'ov-matrix', name: 'Biểu Đồ Ma Trận Điều Hành Ngày', description: 'Volume, Gán, GTC & Tỷ lệ Giao Ca 2 (Xếp từ ngày gần nhất -> xa nhất)', highlight: true },
             { id: 'ov-trends', name: 'Bộ 3 Đồ Thị Xu Hướng Ngày', description: 'Xu hướng Volume, Xu hướng SLĐ GTC, Xu hướng %GTC tổng' },
-            { id: 'ov-branches', name: 'Ma Trận Tổng Hợp 5 Bưu Cục', description: 'So sánh chỉ số Cần Đước 1, Cần Giuộc, Phước Lý, Rạch Kiến, Tầm Vu' }
+            { id: 'ov-branches', name: 'Ma Trận Tổng Hợp 7 Bưu Cục', description: 'So sánh chỉ số Bến Lức, Cần Đước 1, Cần Giuộc, Phước Lý, Rạch Kiến, Tầm Vu, Tân Tập' }
           ]
         },
         {
           id: 'bao_cao_gtc_bc',
           name: 'Báo Cáo GTC BC',
           codeName: 'Daily Post Office GTC Report',
-          subLabel: 'Chi tiết sản lượng & tỷ lệ GTC từng ngày của 5 bưu cục',
+          subLabel: 'Chi tiết sản lượng & tỷ lệ GTC từng ngày của 7 bưu cục',
           description: 'Ma trận đối soát giao phát chi tiết theo ngày, phân tích Ca 1, Ca 2 và tỷ lệ gán đơn.',
           icon: FileSpreadsheet,
           badge: 'Live Hot',
@@ -135,14 +135,14 @@ export const ExecutiveDirectoryModal: React.FC = () => {
           id: 'gtc_buu_cuc',
           name: 'GTC Bưu Cục',
           codeName: 'Branch Performance Matrix',
-          subLabel: 'Đánh giá & so sánh hiệu năng 5 bưu cục trong khu vực',
+          subLabel: 'Đánh giá & so sánh hiệu năng 7 bưu cục trong khu vực',
           description: 'Đối chiếu chéo tỷ lệ đạt chuẩn GTC >= 92%, chu kỳ tuần/tháng và ngày trong tuần.',
           icon: Building2,
-          badge: '5 BC',
+          badge: '7 BC',
           badgeColor: 'bg-slate-700 text-slate-200',
-          countLabel: '5 Bưu Cục',
+          countLabel: '7 Bưu Cục',
           subFeatures: [
-            { id: 'gbc-radar', name: 'Xếp Hạng & So Sánh 5 Bưu Cục', description: 'Cần Đước 1, Cần Giuộc, Phước Lý, Rạch Kiến, Tầm Vu' },
+            { id: 'gbc-radar', name: 'Xếp Hạng & So Sánh 7 Bưu Cục', description: 'Bến Lức, Cần Đước 1, Cần Giuộc, Phước Lý, Rạch Kiến, Tầm Vu, Tân Tập' },
             { id: 'gbc-target', name: 'Tỷ Lệ Đạt Mục Tiêu GTC >= 92%', description: 'Tần suất vượt chuẩn và số ngày không đạt' },
             { id: 'gbc-weekdays', name: 'Hiệu Suất Theo Thứ Trong Tuần', description: 'Nhận diện ngày trũng hiệu suất từ Thứ 2 đến Chủ Nhật' }
           ]
@@ -211,7 +211,7 @@ export const ExecutiveDirectoryModal: React.FC = () => {
           name: 'Tỷ Lệ Trả Hàng',
           codeName: 'Return Rate & SLA Control',
           subLabel: 'Kiểm soát chuyển hoàn và giảm thiểu tỷ lệ hàng hủy',
-          description: 'Phân tích cơ cấu lý do trả hàng (khách hủy, không nghe máy, sai địa chỉ) và tỷ lệ hoàn 5 BC.',
+          description: 'Phân tích cơ cấu lý do trả hàng (khách hủy, không nghe máy, sai địa chỉ) và tỷ lệ hoàn 7 BC.',
           icon: RotateCcw,
           badge: 'SLA',
           badgeColor: 'bg-amber-600 text-white',
@@ -280,7 +280,7 @@ export const ExecutiveDirectoryModal: React.FC = () => {
           badgeColor: 'bg-emerald-600 text-white',
           countLabel: 'Ngân Sách',
           subFeatures: [
-            { id: 'hh-budget', name: 'Tổng Hợp Quỹ Lương Theo Ngày / Tháng', description: 'Chi phí quỹ lương phân bổ cho 5 bưu cục Long An' },
+            { id: 'hh-budget', name: 'Tổng Hợp Quỹ Lương Theo Ngày / Tháng', description: 'Chi phí quỹ lương phân bổ cho 7 bưu cục Long An' },
             { id: 'hh-avg', name: 'Thu Nhập Bình Quân & Năng Suất', description: 'Quy đổi mức lương tương xứng với sản lượng hoàn thành' },
             { id: 'hh-cost', name: 'Chi Phí Nhân Công Trên Mỗi Đơn Hàng', description: 'Tối ưu hóa hiệu quả kinh tế trên mỗi lượt phát' }
           ]

@@ -36,7 +36,7 @@ export interface RegionalInfluenceWidgetProps {
   allUniqueDatesDesc: string[];
 }
 
-const PO_COLORS = ['#F97316', '#3B82F6', '#10B981', '#8B5CF6', '#EC4899'];
+const PO_COLORS = ['#F97316', '#3B82F6', '#10B981', '#8B5CF6', '#EC4899', '#14B8A6', '#EAB308'];
 
 export const RegionalInfluenceWidget: React.FC<RegionalInfluenceWidgetProps> = ({
   dataset,
@@ -125,7 +125,7 @@ export const RegionalInfluenceWidget: React.FC<RegionalInfluenceWidgetProps> = (
     const avgRegionTonRate = totalRegionDon > 0 ? (totalRegionTon / totalRegionDon) * 100 : 0;
     const totalStaffCount = Object.values(poMap).reduce((acc, p) => acc + p.staffSet.size, 0) || 1;
 
-    // Đảm bảo 5 bưu cục đều xuất hiện
+    // Đảm bảo 7 bưu cục đều xuất hiện
     const allPos = Array.from(new Set(dataset.gtcNhanVien.map(r => r.buuCuc)));
     const items = allPos.map(bc => {
       const poData = poMap[bc] || { totalDon: 0, totalGTC: 0, totalTon: 0, staffSet: new Set() };
@@ -507,7 +507,7 @@ export const RegionalInfluenceWidget: React.FC<RegionalInfluenceWidgetProps> = (
               <span className="text-[10px] text-slate-400">Donut Chart</span>
             </div>
             <p className="text-[11px] text-slate-500 mb-2">
-              Tỷ trọng số lượng đơn giao của 5 bưu cục tạo nên 100% sản lượng toàn tỉnh Long An
+              Tỷ trọng số lượng đơn giao của 7 bưu cục tạo nên 100% sản lượng toàn tỉnh Long An
             </p>
           </div>
 
@@ -704,7 +704,7 @@ export const RegionalInfluenceWidget: React.FC<RegionalInfluenceWidgetProps> = (
                 <span className="text-[10px] text-slate-400">Donut Chart</span>
               </div>
               <p className="text-[11px] text-slate-500 mb-2">
-                Tỷ trọng dồn ứ đơn tồn của 5 bưu cục tạo nên 100% lượng tồn toàn tỉnh Long An
+                Tỷ trọng dồn ứ đơn tồn của 7 bưu cục tạo nên 100% lượng tồn toàn tỉnh Long An
               </p>
             </div>
 

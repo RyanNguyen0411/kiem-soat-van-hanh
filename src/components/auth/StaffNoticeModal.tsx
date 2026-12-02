@@ -220,7 +220,7 @@ export const StaffNoticeModal: React.FC<StaffNoticeModalProps> = ({
             <span className="text-orange-400 font-bold">{noticeConfig.sender}</span>
             <span className="text-slate-600">&bull;</span>
             <span className="text-slate-400">Phạm vi:</span>
-            <span className="text-white font-semibold">5 Bưu cục trực thuộc</span>
+            <span className="text-white font-semibold">7 Bưu cục trực thuộc</span>
           </div>
         </div>
 

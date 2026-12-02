@@ -152,7 +152,7 @@ export const TelegramReportModal: React.FC<TelegramReportModalProps> = ({
     }
   };
 
-  // Gửi toàn bộ 5 bưu cục (5 tin nhắn riêng biệt tuần tự với khoảng nghỉ 350ms)
+  // Gửi toàn bộ 7 bưu cục (7 tin nhắn riêng biệt tuần tự với khoảng nghỉ 350ms)
   const handleSendAllBatch = async () => {
     const reports = reportType === 'glt' ? gltReports : reportType === 'glt_192h' ? glt192hReports : lcReports;
     setIsBatchSending(true);
@@ -346,7 +346,7 @@ export const TelegramReportModal: React.FC<TelegramReportModalProps> = ({
                 <PackageX className="w-4 h-4" />
                 <span>Báo Cáo Tồn Đọng 120h &amp; 192h</span>
                 <span className="ml-1 px-1.5 py-0.2 rounded-full text-[9px] bg-black/20 text-white">
-                  5 BC
+                  {gltReports.length} BC
                 </span>
               </button>
 
@@ -380,13 +380,13 @@ export const TelegramReportModal: React.FC<TelegramReportModalProps> = ({
                 <Truck className="w-4 h-4" />
                 <span>Báo Cáo Tồn Đọng Luân Chuyển (LC)</span>
                 <span className="ml-1 px-1.5 py-0.2 rounded-full text-[9px] bg-black/20 text-white">
-                  5 BC
+                  {gltReports.length} BC
                 </span>
               </button>
             </div>
 
             <div className="text-[11px] text-slate-500 hidden sm:inline font-mono">
-              Chuẩn 5 Bưu Cục Long An
+              Chuẩn 7 Bưu Cục Long An
             </div>
           </div>
 
@@ -413,7 +413,7 @@ export const TelegramReportModal: React.FC<TelegramReportModalProps> = ({
               </div>
             </div>
 
-            {/* Danh sách 5 Bưu Cục */}
+            {/* Danh sách 7 Bưu Cục */}
             <div className="space-y-2.5">
               {currentReports.map((item: any) => {
                 const branchName = item.buuCuc;
@@ -619,7 +619,7 @@ export const TelegramReportModal: React.FC<TelegramReportModalProps> = ({
                 ) : (
                   <>
                     <Send className="w-4 h-4 text-white" />
-                    <span>Bắn Báo Cáo 5 Bưu Cục Sang Telegram</span>
+                    <span>Bắn Báo Cáo {reportType === 'glt' ? gltReports.length : reportType === 'glt_192h' ? glt192hReports.length : lcReports.length} Bưu Cục Sang Telegram</span>
                   </>
                 )}
               </button>

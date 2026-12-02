@@ -151,7 +151,7 @@ export const LoginScreen: React.FC = () => {
             GHN Control Center
           </h1>
           <p className="text-xs text-slate-400 font-medium">
-            Hệ thống Quản Trị Vận Hành Khu Vực &bull; AM Long An & 5 Bưu Cục
+            Hệ thống Quản Trị Vận Hành Khu Vực &bull; AM Long An & 7 Bưu Cục
           </p>
         </div>
 

@@ -39,21 +39,25 @@ import { useAuth } from '../context/AuthContext';
 import { exportToCSV } from '../services/excelExportService';
 import { getCurrentMonthMMYYYY } from '../utils/dateEngine';
 
-// 5 Bưu cục chuẩn xác của Khu vực Long An (ĐNB)
+// 7 Bưu cục chuẩn xác của Khu vực Long An (ĐNB)
 const OFFICIAL_POST_OFFICES = [
+  '(LAN) Bến Lức',
   '(LAN) Cần Đước 1',
   '(LAN) Cần Giuộc',
   '(LAN) Phước Lý',
   '(LAN) Rạch Kiến',
-  '(LAN) Tầm Vu'
+  '(LAN) Tầm Vu',
+  '(LAN) Tân Tập'
 ];
 
 const PO_COLORS: Record<string, string> = {
+  '(LAN) Bến Lức': '#EAB308',    // Yellow
   '(LAN) Cần Đước 1': '#10B981', // Emerald
   '(LAN) Cần Giuộc': '#F59E0B',  // Amber
   '(LAN) Phước Lý': '#6366F1',   // Indigo
   '(LAN) Rạch Kiến': '#EF4444',  // Red / Hotspot
-  '(LAN) Tầm Vu': '#3B82F6'      // Blue
+  '(LAN) Tầm Vu': '#3B82F6',     // Blue
+  '(LAN) Tân Tập': '#14B8A6'     // Teal
 };
 
 const REASON_COLORS: Record<string, string> = {
@@ -871,7 +875,7 @@ export function NghiViecTab() {
                 }}
                 className="h-7 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-md px-1.5 py-0 font-bold text-[11px] text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer"
               >
-                <option value="all">Tất cả 5 bưu cục ({rawList.length} ca)</option>
+                <option value="all">Tất cả 7 bưu cục ({rawList.length} ca)</option>
                 {OFFICIAL_POST_OFFICES.map(bc => {
                   const cnt = rawList.filter(r => r.buuCuc === bc).length;
                   return (
@@ -1025,7 +1029,7 @@ export function NghiViecTab() {
               ? 'ring-2 ring-orange-500 border-orange-400 shadow-md -translate-y-1 bg-orange-50/20 dark:bg-slate-750'
               : 'border-slate-200 dark:border-slate-700 shadow-2xs hover:-translate-y-0.5 hover:shadow-xs'
           }`}
-          title="Nhấn để xem bảng kê và đồ thị tổng quan 5 bưu cục"
+          title="Nhấn để xem bảng kê và đồ thị tổng quan 7 bưu cục"
         >
           <div className="flex items-center justify-between text-slate-500 text-[11px] font-bold">
             <span className="flex items-center gap-1">
@@ -1039,7 +1043,7 @@ export function NghiViecTab() {
             {metrics.total} <span className="text-xs font-bold text-slate-400">nhân sự</span>
           </div>
           <div className="text-[10.5px] text-slate-400 truncate">
-            {selectedPostOffice === 'all' ? 'Toàn bộ 5 Bưu Cục Long An' : selectedPostOffice}
+            {selectedPostOffice === 'all' ? 'Toàn bộ 7 Bưu Cục Long An' : selectedPostOffice}
           </div>
         </div>
 
@@ -1270,7 +1274,7 @@ export function NghiViecTab() {
                         : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'
                     }`}
                   >
-                    {matrixSelectedPos.length === OFFICIAL_POST_OFFICES.length ? 'Tất Cả 5 BC' : 'Chọn Hết'}
+                    {matrixSelectedPos.length === OFFICIAL_POST_OFFICES.length ? 'Tất Cả 7 BC' : 'Chọn Hết'}
                   </button>
 
                   {OFFICIAL_POST_OFFICES.map(po => {
@@ -1463,7 +1467,7 @@ export function NghiViecTab() {
             </div>
             
             <div className="pt-2 border-t border-slate-100 dark:border-slate-700 text-[10.5px] text-slate-400 flex items-center justify-between">
-              <span>Đang tick chọn: <strong>{matrixSelectedPos.length}/5 bưu cục</strong></span>
+              <span>Đang tick chọn: <strong>{matrixSelectedPos.length}/{OFFICIAL_POST_OFFICES.length} bưu cục</strong></span>
               <span>Tổng số mốc thời gian: <strong>{timeMatrixRows.length} {matrixGranularity === 'month' ? 'tháng' : (matrixGranularity === 'week' ? 'tuần' : 'ngày')}</strong></span>
             </div>
           </div>

@@ -639,11 +639,25 @@ export function generateGeminiMarketAnalysis(event: CalendarEvent): GeminiMarket
           growthRate: '+150%',
           pressurePoint: 'Bưu cục tuyến xa, cần sắp xếp cung đường hợp lý để bưu tá giao dứt điểm trước trời tối.',
           recommendedStaffCTV: 2
+        },
+        {
+          branch: '(LAN) Bến Lức',
+          expectedDailyVolume: 1800,
+          growthRate: '+180%',
+          pressurePoint: 'Khu vực trung tâm & khu công nghiệp Bến Lức, lượng đơn sàn giờ hành chính tăng cao.',
+          recommendedStaffCTV: 4
+        },
+        {
+          branch: '(LAN) Tân Tập',
+          expectedDailyVolume: 1150,
+          growthRate: '+140%',
+          pressurePoint: 'Địa bàn tuyến vùng ven Cần Giuộc - Tân Tập, cần tối ưu lịch xuất bến Ca 1 & Ca 2.',
+          recommendedStaffCTV: 2
         }
       ],
       amActionChecklist: [
-        'Ký hợp đồng bổ sung 25 CTV thời vụ trước ngày D-3 để bưu cục trưởng kịp đào tạo phân loại và quét mã.',
-        'Họp khẩn cấp 5 Bưu cục trưởng vào ngày D-1: Chốt danh sách bưu tá giao Ca 2 (hưởng phụ cấp tăng cường 25.000đ/chuyến).',
+        'Ký hợp đồng bổ sung CTV thời vụ trước ngày D-3 để bưu cục trưởng kịp đào tạo phân loại và quét mã.',
+        'Họp khẩn cấp 7 Bưu cục trưởng vào ngày D-1: Chốt danh sách bưu tá giao Ca 2 (hưởng phụ cấp tăng cường 25.000đ/chuyến).',
         'Làm việc với đội xe tải trung chuyển từ Kho SOC Xuyên Á / Tân Phú Trung: Bắt buộc hạ tải chuyến 1 trước 6h00 sáng.',
         'Phân tuyến thông minh: Giới hạn tối đa 90 đơn/bưu tá mới (G01/G02), chuyển tải dôi dư cho CTV và bưu tá thâm niên.',
         'Siết chặt kỷ luật dòng tiền COD: Điểm nóng Phước Lý & Rạch Kiến chốt két nộp tiền 21h00, khóa tuyến nếu trễ quá 24h.'
@@ -693,6 +707,20 @@ export function generateGeminiMarketAnalysis(event: CalendarEvent): GeminiMarket
           growthRate: '+160%',
           pressurePoint: 'Cần phối hợp chính quyền địa phương thông tuyến đường nông thôn.',
           recommendedStaffCTV: 3
+        },
+        {
+          branch: '(LAN) Bến Lức',
+          expectedDailyVolume: 1950,
+          growthRate: '+190%',
+          pressurePoint: 'Nhu cầu nhận hàng quà Tết tại các KCN Bến Lức tập trung cao trước ngày 25 Chạp.',
+          recommendedStaffCTV: 4
+        },
+        {
+          branch: '(LAN) Tân Tập',
+          expectedDailyVolume: 1250,
+          growthRate: '+150%',
+          pressurePoint: 'Đảm bảo lực lượng giao khu vực cảng & xã Tân Tập dứt điểm trước nghỉ Tết.',
+          recommendedStaffCTV: 2
         }
       ],
       amActionChecklist: [
@@ -747,10 +775,24 @@ export function generateGeminiMarketAnalysis(event: CalendarEvent): GeminiMarket
         growthRate: '+90%',
         pressurePoint: 'Đảm bảo giao dứt điểm trong ngày, không để tồn sang ngày hôm sau.',
         recommendedStaffCTV: 1
+      },
+      {
+        branch: '(LAN) Bến Lức',
+        expectedDailyVolume: 1450,
+        growthRate: '+120%',
+        pressurePoint: 'Tăng cường giao giờ trưa và Ca 2 tại các tuyến KCN Bến Lức.',
+        recommendedStaffCTV: 2
+      },
+      {
+        branch: '(LAN) Tân Tập',
+        expectedDailyVolume: 920,
+        growthRate: '+90%',
+        pressurePoint: 'Giữ vững nhịp giao phát đều đặn các tuyến xa tại Tân Tập.',
+        recommendedStaffCTV: 1
       }
     ],
     amActionChecklist: [
-      'Thông báo trước 24h cho 5 Bưu cục trưởng về lịch sóng hàng đổ về để chủ động ca kíp.',
+      'Thông báo trước 24h cho 7 Bưu cục trưởng về lịch sóng hàng đổ về để chủ động ca kíp.',
       'Bố trí bưu tá lấy hàng hỗ trợ kho shop lớn đóng gói, cam kết quét barcode trước 17h00.',
       'Kiểm tra định mức phân bổ đơn hàng, tránh để bưu tá mới gánh quá 80 đơn/ngày.',
       'Duy trì tỷ lệ giao thành công lần 1 (GTC) trên 88% toàn khu vực.'
