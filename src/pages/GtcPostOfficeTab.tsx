@@ -1603,7 +1603,7 @@ export const GtcPostOfficeTab: React.FC = () => {
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="bg-slate-100 dark:bg-slate-750 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-700">
-                <th className="px-3.5 py-2.5">Bưu Cục (Nhấn mở rộng NV)</th>
+                <th className="px-3.5 py-2.5 text-center">Bưu Cục (Nhấn mở rộng NV)</th>
                 <th className="px-3 py-2.5 text-center">Volume</th>
                 <th className="px-3 py-2.5 text-center">SLĐ Gán</th>
                 <th className="px-2.5 py-2.5 text-center">% Gán</th>
@@ -2076,9 +2076,9 @@ export const GtcPostOfficeTab: React.FC = () => {
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 bg-slate-100 dark:bg-slate-750 z-10">
               <tr className="font-bold border-b border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
-                <th className="px-3.5 py-2.5">Ngày Vận Hành</th>
+                <th className="px-3.5 py-2.5 text-center">Ngày Vận Hành</th>
                 <th className="px-2.5 py-2.5 text-center">Thứ</th>
-                <th className="px-3.5 py-2.5">Bưu Cục (Nhấn mở rộng NV)</th>
+                <th className="px-3.5 py-2.5 text-center">Bưu Cục (Nhấn mở rộng NV)</th>
                 <th className="px-3 py-2.5 text-center">Volume</th>
                 <th className="px-3 py-2.5 text-center">SLĐ Gán</th>
                 <th className="px-2.5 py-2.5 text-center">% Gán</th>
@@ -2270,8 +2270,8 @@ export const GtcPostOfficeTab: React.FC = () => {
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="bg-slate-100 dark:bg-slate-750 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-700">
-                <th className="px-3.5 py-2.5">Kỳ Vận Hành ({poPeriodSelectedPo})</th>
-                <th className="px-3.5 py-2.5">Khoảng Ngày</th>
+                <th className="px-3.5 py-2.5 text-center">Kỳ Vận Hành ({poPeriodSelectedPo})</th>
+                <th className="px-3.5 py-2.5 text-center">Khoảng Ngày</th>
                 <th className="px-3 py-2.5 text-center">Volume</th>
                 <th className="px-3 py-2.5 text-center">SLĐ Gán</th>
                 <th className="px-2.5 py-2.5 text-center">% Gán</th>
