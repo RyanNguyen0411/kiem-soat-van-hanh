@@ -107,26 +107,36 @@ export async function processLoginRequest(
     // 1. Check account & IP lock + consume IP quota BEFORE calling upstream
     let inflightAcquired = false;
     if (store) {
-      const rateDecision = await guardLoginRateLimit(
-        store,
-        { ip: effectiveIp, username },
-        deps.rateLimitSecret
-      );
+      try {
+        const rateDecision = await guardLoginRateLimit(
+          store,
+          { ip: effectiveIp, username },
+          deps.rateLimitSecret
+        );
 
-      if (rateDecision.blocked) {
-        sendRateLimited(res, rateDecision.retryAfterSeconds);
-        return;
-      }
+        if (rateDecision.blocked) {
+          sendRateLimited(res, rateDecision.retryAfterSeconds);
+          return;
+        }
 
-      // 2. Acquire per-account in-flight lease to prevent parallel burst bypass
-      inflightAcquired = await acquireLoginInflightSlot(
-        store,
-        { account: username },
-        10,
-        deps.rateLimitSecret
-      );
-      if (!inflightAcquired) {
-        sendRateLimited(res, 2);
+        // 2. Acquire per-account in-flight lease to prevent parallel burst bypass
+        inflightAcquired = await acquireLoginInflightSlot(
+          store,
+          { account: username },
+          10,
+          deps.rateLimitSecret
+        );
+        if (!inflightAcquired) {
+          sendRateLimited(res, 2);
+          return;
+        }
+      } catch (rateErr) {
+        const rateMsg = rateErr instanceof Error ? rateErr.message : 'Rate limit store error';
+        console.error('Auth Broker rate-limit error:', redactSensitive({ username, message: rateMsg }));
+        sendJson(res, 503, {
+          success: false,
+          error: 'Hệ thống kiểm tra an toàn đăng nhập tạm thời gián đoạn. Vui lòng thử lại sau ít phút.'
+        });
         return;
       }
     }

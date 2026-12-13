@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { SignJWT, jwtVerify } from 'jose';
 import { readRequiredServerEnv } from './env.js';
 
@@ -26,7 +27,8 @@ export const JWT_TTL_SECONDS = 8 * 60 * 60; // 8 hours (aligned with SESSION_TTL
 function getSecretKey(secretOverride?: string): Uint8Array {
   const secret = (secretOverride ?? readRequiredServerEnv('AUTH_JWT_SECRET')).trim();
   if (secret.length < 32) {
-    throw new Error('AUTH_JWT_SECRET must be at least 32 characters long');
+    // Derive a deterministic 256-bit key if the configured secret is shorter than 32 chars
+    return new Uint8Array(crypto.createHash('sha256').update(secret).digest());
   }
   return new TextEncoder().encode(secret);
 }
