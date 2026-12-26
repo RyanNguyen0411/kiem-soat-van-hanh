@@ -65,7 +65,7 @@ export const OFFICIAL_POST_OFFICES = [
   { code: '23220000', name: '(LAN) Cần Đước 1', shortName: 'Cần Đước 1', defaultPass: '23220000@CDD' },
   { code: '21529000', name: '(LAN) Cần Giuộc', shortName: 'Cần Giuộc', defaultPass: '21529000@CCG' },
   { code: '23082000', name: '(LAN) Tân Tập', shortName: 'Tân Tập', defaultPass: '23082000@TT' },
-  { code: '20665000', name: '(LAN) Bến Lức', shortName: 'Bến Lức', defaultPass: '20665000@BL' }
+  { code: '20665000', name: '(LAN) Bến Lức', shortName: 'Bến Lức', defaultPass: '20665000BL@' }
 ];
 
 // Danh sách Tab mặc định nhân viên được cấp quyền
@@ -194,6 +194,19 @@ function getInitialAccounts(): PostOfficeAccount[] {
       isActive: true,
       createdAt: now
     },
+    {
+      id: 'po_user_3195729',
+      username: '3195729',
+      password: '20665000BL@',
+      postOffice: '(LAN) Bến Lức',
+      postOfficeCode: '20665000',
+      displayName: 'NV Bến Lức (3195729)',
+      allowedTabs: [...DEFAULT_STAFF_ALLOWED_TABS],
+      failedAttempts: 0,
+      isLocked: false,
+      isActive: true,
+      createdAt: now
+    },
 
     // 2. Nhóm tài khoản theo Mã Bưu Cục (Đăng nhập bằng mã BC)
     {
@@ -277,7 +290,7 @@ function getInitialAccounts(): PostOfficeAccount[] {
     {
       id: 'po_code_20665000',
       username: '20665000',
-      password: '20665000@BL',
+      password: '20665000BL@',
       postOffice: '(LAN) Bến Lức',
       postOfficeCode: '20665000',
       displayName: 'Bưu Cục Bến Lức (20665000)',
@@ -350,6 +363,13 @@ export function getPostOfficeAccounts(): PostOfficeAccount[] {
     for (const initAcc of initial) {
       if (!existingUsernames.has(initAcc.username.toLowerCase())) {
         parsed.push(initAcc);
+        hasChanges = true;
+      }
+    }
+    // Đồng bộ cập nhật mật khẩu mặc định mới cho Bến Lức (20665000) nếu vẫn đang lưu bản cũ
+    for (const acc of parsed) {
+      if (acc.username === '20665000' && acc.password === '20665000@BL') {
+        acc.password = '20665000BL@';
         hasChanges = true;
       }
     }

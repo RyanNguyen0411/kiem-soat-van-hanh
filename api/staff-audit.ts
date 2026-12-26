@@ -41,6 +41,7 @@ const OFFICIAL_STAFF_USERS = [
   { username: '3185715', postOffice: '(LAN) Cần Đước 1', postOfficeCode: '23220000', displayName: 'NV Cần Đước 1 (3185715)' },
   { username: '3133211', postOffice: '(LAN) Cần Giuộc', postOfficeCode: '21529000', displayName: 'NV Cần Giuộc (3133211)' },
   { username: '3192264', postOffice: '(LAN) Cần Giuộc', postOfficeCode: '21529000', displayName: 'NV Cần Giuộc (3192264)' },
+  { username: '3195729', postOffice: '(LAN) Bến Lức', postOfficeCode: '20665000', displayName: 'NV Bến Lức (3195729)' },
   // Tài khoản mã bưu cục
   { username: '22206000', postOffice: '(LAN) Rạch Kiến', postOfficeCode: '22206000', displayName: 'BC Rạch Kiến' },
   { username: '21710000', postOffice: '(LAN) Tầm Vu', postOfficeCode: '21710000', displayName: 'BC Tầm Vu' },
