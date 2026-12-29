@@ -64,7 +64,7 @@ export const OFFICIAL_POST_OFFICES = [
   { code: '22849000', name: '(LAN) Phước Lý', shortName: 'Phước Lý', defaultPass: '22849000@LP' },
   { code: '23220000', name: '(LAN) Cần Đước 1', shortName: 'Cần Đước 1', defaultPass: '23220000@CDD' },
   { code: '21529000', name: '(LAN) Cần Giuộc', shortName: 'Cần Giuộc', defaultPass: '21529000@CCG' },
-  { code: '23082000', name: '(LAN) Tân Tập', shortName: 'Tân Tập', defaultPass: '23082000@TT' },
+  { code: '23082000', name: '(LAN) Tân Tập', shortName: 'Tân Tập', defaultPass: '23082000TT@' },
   { code: '20665000', name: '(LAN) Bến Lức', shortName: 'Bến Lức', defaultPass: '20665000BL@' }
 ];
 
@@ -277,7 +277,7 @@ function getInitialAccounts(): PostOfficeAccount[] {
     {
       id: 'po_code_23082000',
       username: '23082000',
-      password: '23082000@TT',
+      password: '23082000TT@',
       postOffice: '(LAN) Tân Tập',
       postOfficeCode: '23082000',
       displayName: 'Bưu Cục Tân Tập (23082000)',
@@ -366,10 +366,14 @@ export function getPostOfficeAccounts(): PostOfficeAccount[] {
         hasChanges = true;
       }
     }
-    // Đồng bộ cập nhật mật khẩu mặc định mới cho Bến Lức (20665000) nếu vẫn đang lưu bản cũ
+    // Đồng bộ cập nhật mật khẩu mặc định mới cho Bến Lức (20665000) & Tân Tập (23082000) nếu vẫn đang lưu bản cũ
     for (const acc of parsed) {
       if (acc.username === '20665000' && acc.password === '20665000@BL') {
         acc.password = '20665000BL@';
+        hasChanges = true;
+      }
+      if (acc.username === '23082000' && acc.password === '23082000@TT') {
+        acc.password = '23082000TT@';
         hasChanges = true;
       }
     }
