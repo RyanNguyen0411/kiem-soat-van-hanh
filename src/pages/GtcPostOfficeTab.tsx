@@ -42,6 +42,8 @@ import { DataTable } from '../components/common/DataTable';
 import { ChartEmptyState } from '../components/common/ChartEmptyState';
 import type { Column } from '../components/common/DataTable';
 import { IndividualFilterDropdown } from '../components/common/IndividualFilterDropdown';
+import { StaffStatusFilterSelect } from '../components/common/StaffStatusFilterSelect';
+import { buildStaffStatusSets, matchesStaffWorkStatus, type StaffWorkStatusFilter } from '../utils/staffStatusFilter';
 import { 
   sortDatesDesc, 
   extractMonths, 
@@ -133,6 +135,12 @@ export const GtcPostOfficeTab: React.FC = () => {
   const [dtFilterMonth, setDtFilterMonth] = useState<string>('current');
   const [dtFilterWeek, setDtFilterWeek] = useState<string>('all');
   const [dtFilterDate, setDtFilterDate] = useState<string>('all');
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('all');
+
+  const staffStatusSets = useMemo(
+    () => buildStaffStatusSets(dataset),
+    [dataset.nhanSu, dataset.nghiViec]
+  );
 
   const handleResetDetailedFilter = () => {
     setDtFilterBuuCuc(isStaff && assignedPo ? assignedPo : 'all');
@@ -495,6 +503,7 @@ export const GtcPostOfficeTab: React.FC = () => {
     }> = {};
 
     list.forEach(r => {
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return;
       const key = r.maNV || r.tenNV;
       if (!map[key]) {
         map[key] = {
@@ -653,7 +662,7 @@ export const GtcPostOfficeTab: React.FC = () => {
   // Get employees for a specific date and post office
   const getStaffForDateAndPo = (date: string, poName: string) => {
     return dataset.gtcNhanVien
-      .filter(r => r.ngay === date && r.buuCuc === poName)
+      .filter(r => r.ngay === date && r.buuCuc === poName && matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets))
       .map(r => {
         const tongDon = r.tongDon || 0;
         const tongDonGTC = r.tongDonGTC || 0;
@@ -728,7 +737,7 @@ export const GtcPostOfficeTab: React.FC = () => {
     // Filter staff in selected post office
     const staffRows = dataset.gtcNhanVien.filter(r => {
       if (alert1Po !== 'all' && r.buuCuc !== alert1Po) return false;
-      return true;
+      return matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets);
     });
 
     // Group by employee
@@ -782,7 +791,7 @@ export const GtcPostOfficeTab: React.FC = () => {
     }).filter(emp => emp.zeroDaysCount >= 3 && emp.totalAssigned > 0); // only flag active staff who had >= 3 idle days
 
     return flagged.sort((a, b) => b.zeroDaysCount - a.zeroDaysCount);
-  }, [dataset.gtcNhanVien, availableWeeks, alert1Po, alert1WeekKey]);
+  }, [dataset.gtcNhanVien, availableWeeks, alert1Po, alert1WeekKey, staffStatusFilter, staffStatusSets]);
 
   // =========================================================================
   // CẢNH BÁO 2: TOP NHÂN VIÊN CÓ SLĐ GÁN < 30 ĐƠN VÀ SLĐ GTC < 20 ĐƠN
@@ -799,6 +808,7 @@ export const GtcPostOfficeTab: React.FC = () => {
 
     const staffRows = dataset.gtcNhanVien.filter(r => {
       if (alert2Po !== 'all' && r.buuCuc !== alert2Po) return false;
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return false;
       return weekDatesSet.has(r.ngay);
     });
 
@@ -842,7 +852,7 @@ export const GtcPostOfficeTab: React.FC = () => {
     const flagged = Object.values(empMap).filter(emp => emp.tongDon > 0 && emp.tongDon < 30 && emp.tongDonGTC < 20);
 
     return flagged.sort((a, b) => a.tongDon - b.tongDon);
-  }, [dataset.gtcNhanVien, availableWeeks, alert2Po, alert2WeekKey]);
+  }, [dataset.gtcNhanVien, availableWeeks, alert2Po, alert2WeekKey, staffStatusFilter, staffStatusSets]);
 
   // =========================================================================
   // CẢNH BÁO 3: TOP NHÂN VIÊN CÓ TỶ LỆ GTC THẤP THEO TỪNG BƯU CỤC (< 65%)
@@ -859,6 +869,7 @@ export const GtcPostOfficeTab: React.FC = () => {
 
     const staffRows = dataset.gtcNhanVien.filter(r => {
       if (alert3Po !== 'all' && r.buuCuc !== alert3Po) return false;
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return false;
       return weekDatesSet.has(r.ngay);
     });
 
@@ -906,7 +917,7 @@ export const GtcPostOfficeTab: React.FC = () => {
     }).filter(emp => emp.tongDon >= 20 && emp.gtcRate < 65);
 
     return flagged.sort((a, b) => a.gtcRate - b.gtcRate);
-  }, [dataset.gtcNhanVien, availableWeeks, alert3Po, alert3WeekKey]);
+  }, [dataset.gtcNhanVien, availableWeeks, alert3Po, alert3WeekKey, staffStatusFilter, staffStatusSets]);
 
   // Columns for detailed DataTable
   const columns: Column<GtcPostOfficeRecord>[] = [
@@ -1577,12 +1588,15 @@ export const GtcPostOfficeTab: React.FC = () => {
                 )}
               </div>
 
-              {((!isStaff && compFilterBuuCuc !== 'all') || compSelectedDates.length > 0) && (
+              <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
+              {((!isStaff && compFilterBuuCuc !== 'all') || compSelectedDates.length > 0 || staffStatusFilter !== 'all') && (
                 <button
                   type="button"
                   onClick={() => {
                     setCompFilterBuuCuc(isStaff && assignedPo ? assignedPo : 'all');
                     setCompSelectedDates([]);
+                    setStaffStatusFilter('all');
                   }}
                   className="text-rose-600 hover:text-rose-800 dark:text-rose-400 text-[11px] font-semibold flex items-center gap-1"
                 >
@@ -2055,12 +2069,15 @@ export const GtcPostOfficeTab: React.FC = () => {
               </select>
             </div>
 
-            {(recentFilterMonth !== 'all' || recentFilterWeek !== 'all') && (
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
+            {(recentFilterMonth !== 'all' || recentFilterWeek !== 'all' || staffStatusFilter !== 'all') && (
               <button
                 type="button"
                 onClick={() => {
                   setRecentFilterMonth('all');
                   setRecentFilterWeek('all');
+                  setStaffStatusFilter('all');
                 }}
                 className="text-rose-600 hover:text-rose-800 text-[11px] font-semibold flex items-center gap-1 ml-1"
               >
@@ -2408,6 +2425,8 @@ export const GtcPostOfficeTab: React.FC = () => {
                   <option key={w.key} value={w.key}>{w.label}</option>
                 ))}
               </select>
+
+              <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
             </div>
           </div>
 
@@ -2533,6 +2552,8 @@ export const GtcPostOfficeTab: React.FC = () => {
                   <option key={w.key} value={w.key}>{w.label}</option>
                 ))}
               </select>
+
+              <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
             </div>
           </div>
 
@@ -2650,6 +2671,8 @@ export const GtcPostOfficeTab: React.FC = () => {
                   <option key={w.key} value={w.key}>{w.label}</option>
                 ))}
               </select>
+
+              <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
             </div>
           </div>
 

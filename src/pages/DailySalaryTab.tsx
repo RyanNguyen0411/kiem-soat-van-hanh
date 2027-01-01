@@ -48,6 +48,8 @@ import { DataTable } from '../components/common/DataTable';
 import type { Column } from '../components/common/DataTable';
 import { sortDatesDesc, extractMonths, extractWeeks, getCurrentMonthKey } from '../utils/dateEngine';
 import type { MonthFilterOption, WeekFilterOption } from '../utils/dateEngine';
+import { StaffStatusFilterSelect } from '../components/common/StaffStatusFilterSelect';
+import { buildStaffStatusSets, matchesStaffWorkStatus, type StaffWorkStatusFilter } from '../utils/staffStatusFilter';
 
 // Danh sách bưu cục chuẩn & mã màu nhận diện (7 bưu cục chính thức khu vực Long An)
 const PO_ORDER = [
@@ -695,6 +697,12 @@ export const DailySalaryTab: React.FC = () => {
   const [showMatrixChart, setShowMatrixChart] = useState<boolean>(true);
   const [matrixChartView, setMatrixChartView] = useState<'overview' | 'lines' | 'stacked'>('overview');
   const [focusedMatrixPo, setFocusedMatrixPo] = useState<string>('all');
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('all');
+
+  const staffStatusSets = useMemo(
+    () => buildStaffStatusSets(dataset),
+    [dataset.nhanSu, dataset.nghiViec]
+  );
 
   // Chuẩn hóa và kiểm toán dữ liệu Hoa hồng ngày theo khóa (maNV, ngay) trước khi tính KPI
   const salaryDataNormalization = useMemo(() => {
@@ -752,7 +760,11 @@ export const DailySalaryTab: React.FC = () => {
     };
   }, [dataset.hoaHongNgay]);
 
-  const normalizedHoaHong = salaryDataNormalization.normalizedRecords;
+  const normalizedHoaHong = useMemo(() => {
+    const records = salaryDataNormalization.normalizedRecords;
+    if (staffStatusFilter === 'all') return records;
+    return records.filter(r => matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets));
+  }, [salaryDataNormalization.normalizedRecords, staffStatusFilter, staffStatusSets]);
 
   // Filter options
   const buuCucOptions = useMemo(() => {
@@ -2105,6 +2117,9 @@ export const DailySalaryTab: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {/* Lọc Trạng Thái NV */}
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
             {/* Tìm kiếm */}
             <div className="relative">
               <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400" />
@@ -2726,6 +2741,8 @@ export const DailySalaryTab: React.FC = () => {
 
           {/* Bộ lọc: Bưu cục, Tháng, Ngày (Dạng cuộn, tự động ẩn khi click ra ngoài) */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
             {/* 1. Lọc Bưu Cục */}
             <IndividualFilterDropdown
               label="Bưu cục"
@@ -3133,6 +3150,7 @@ export const DailySalaryTab: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
             <PeriodicFilterToolbar
               selectedMonth={sec3Month}
               onMonthChange={setSec3Month}
@@ -3230,7 +3248,8 @@ export const DailySalaryTab: React.FC = () => {
           </div>
 
           {/* Bộ lọc thu gọn dạng cuộn, tự động ẩn khi click ra ngoài */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">Kỳ đánh giá:</span>
             <CompactPeriodicFilterPopover
               selectedMonth={topHighMonth}
@@ -3395,6 +3414,7 @@ export const DailySalaryTab: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
             <PeriodicFilterToolbar
               selectedMonth={sec5Month}
               onMonthChange={setSec5Month}
@@ -3628,6 +3648,7 @@ export const DailySalaryTab: React.FC = () => {
         pagination={false}
         filterComponent={
           <div className="flex flex-wrap items-center gap-1.5">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
             <IndividualFilterDropdown
               label="Bưu cục"
               icon={<Building2 className="w-3.5 h-3.5" />}

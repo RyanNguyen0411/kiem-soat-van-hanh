@@ -67,9 +67,13 @@ import {
 } from '../services/staffNoticeService';
 import { StaffNoticeModal } from '../components/auth/StaffNoticeModal';
 import { formatVietnamDateTime, formatVietnamTimeAgo } from '../utils/vietnamTime';
+import { useDashboard } from '../context/DashboardContext';
+import { StaffStatusFilterSelect } from '../components/common/StaffStatusFilterSelect';
+import { buildStaffStatusSets, matchesStaffWorkStatus, type StaffWorkStatusFilter } from '../utils/staffStatusFilter';
 import type { TabType } from '../types/dashboard';
 
 export const PostOfficeManagementTab: React.FC = () => {
+  const { dataset } = useDashboard();
   const [accounts, setAccounts] = useState<PostOfficeAccount[]>(() => getPostOfficeAccounts());
   const [audits, setAudits] = useState<LoginAuditRecord[]>(() => getLoginAudits());
 
@@ -170,6 +174,17 @@ export const PostOfficeManagementTab: React.FC = () => {
 
   const [auditFilterStatus, setAuditFilterStatus] = useState<string>('all');
   const [auditSearchQuery, setAuditSearchQuery] = useState<string>('');
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('all');
+
+  const staffStatusSets = useMemo(
+    () => buildStaffStatusSets(dataset),
+    [dataset.nhanSu, dataset.nghiViec]
+  );
+
+  const filteredAccounts = useMemo(() => {
+    if (staffStatusFilter === 'all') return accounts;
+    return accounts.filter(acc => matchesStaffWorkStatus(acc.username, acc.displayName, staffStatusFilter, staffStatusSets));
+  }, [accounts, staffStatusFilter, staffStatusSets]);
 
   // Phân trang & giới hạn tối đa 20 dòng trên mỗi khung nhìn cuộn
   const [auditPage, setAuditPage] = useState<number>(1);
@@ -448,6 +463,11 @@ export const PostOfficeManagementTab: React.FC = () => {
         return false;
       }
 
+      // 3b. Lọc theo Tình trạng làm việc (Đang làm / Nghỉ việc)
+      if (!matchesStaffWorkStatus(item.username, undefined, staffStatusFilter, staffStatusSets)) {
+        return false;
+      }
+
       // 4. Lọc theo Từ khóa tìm kiếm
       if (auditSearchQuery.trim()) {
         const q = auditSearchQuery.toLowerCase().trim();
@@ -460,7 +480,7 @@ export const PostOfficeManagementTab: React.FC = () => {
       }
       return true;
     });
-  }, [audits, selectedPos, selectedDates, availableDates, auditFilterStatus, auditSearchQuery]);
+  }, [audits, selectedPos, selectedDates, availableDates, auditFilterStatus, auditSearchQuery, staffStatusFilter, staffStatusSets]);
 
   // Tính toán phân trang và giới hạn hiển thị tối đa 20 dòng / bảng
   const totalAuditPages = Math.ceil(filteredAudits.length / pageSize) || 1;
@@ -856,8 +876,11 @@ export const PostOfficeManagementTab: React.FC = () => {
               Đổi mật khẩu từng bưu cục, mở khóa khi nhân viên nhập sai quá 5 lần, hoặc xóa tài khoản nhân viên đã nghỉ
             </p>
           </div>
-          <div className="text-xs text-slate-400">
-            Tổng cộng: <strong className="text-orange-400 font-bold">{accounts.length}</strong> User bưu cục
+          <div className="flex flex-wrap items-center gap-3">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact dark />
+            <div className="text-xs text-slate-400">
+              Tổng cộng: <strong className="text-orange-400 font-bold">{filteredAccounts.length}</strong> / {accounts.length} User bưu cục
+            </div>
           </div>
         </div>
 
@@ -903,7 +926,7 @@ export const PostOfficeManagementTab: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/60">
-              {accounts.map(acc => {
+              {filteredAccounts.map(acc => {
                 const isShowingPass = showPasswordMap[acc.id] || false;
                 return (
                   <tr key={acc.id} className="hover:bg-slate-800/40 transition-colors">
@@ -1706,6 +1729,17 @@ export const PostOfficeManagementTab: React.FC = () => {
               <option value="FAILED_PASSWORD">Sai mật khẩu</option>
               <option value="LOCKED_MAX_ATTEMPTS">Bị khóa (Quá 5 lần)</option>
             </select>
+
+            {/* 3b. LỌC TÌNH TRẠNG LÀM VIỆC NV */}
+            <StaffStatusFilterSelect
+              value={staffStatusFilter}
+              onChange={(v) => {
+                setStaffStatusFilter(v);
+                setAuditPage(1);
+              }}
+              compact
+              dark
+            />
 
             {/* 4. TÌM KIẾM TỪ KHÓA */}
             <div className="relative flex-1 min-w-[200px]">

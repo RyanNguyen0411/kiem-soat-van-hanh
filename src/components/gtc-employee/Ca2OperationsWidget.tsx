@@ -32,6 +32,8 @@ import {
 import { DataTable } from '../common/DataTable';
 import type { Column } from '../common/DataTable';
 import { IndividualFilterDropdown } from '../common/IndividualFilterDropdown';
+import { StaffStatusFilterSelect } from '../common/StaffStatusFilterSelect';
+import { buildStaffStatusSets, matchesStaffWorkStatus, type StaffWorkStatusFilter } from '../../utils/staffStatusFilter';
 import type { DatasetState, GtcEmployeeRecord, GtcPostOfficeRecord } from '../../types/dashboard';
 
 interface Ca2OperationsWidgetProps {
@@ -56,6 +58,12 @@ export const Ca2OperationsWidget: React.FC<Ca2OperationsWidgetProps> = ({
   const [ca2FilterDates, setCa2FilterDates] = useState<string[]>([]);
   const [ca2FilterStatus, setCa2FilterStatus] = useState<'all' | 'ca2' | 'ca1'>('all');
   const [ca2SearchTerm, setCa2SearchTerm] = useState<string>('');
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('all');
+
+  const staffStatusSets = useMemo(
+    () => buildStaffStatusSets(dataset),
+    [dataset.nhanSu, dataset.nghiViec]
+  );
 
   const handleResetCa2Filter = () => {
     setCa2FilterBuuCuc([]);
@@ -322,6 +330,8 @@ export const Ca2OperationsWidget: React.FC<Ca2OperationsWidgetProps> = ({
         if (!matchName && !matchCode && !matchBc) return false;
       }
 
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return false;
+
       return true;
     });
   }, [
@@ -337,7 +347,9 @@ export const Ca2OperationsWidget: React.FC<Ca2OperationsWidgetProps> = ({
     detailCa2FilterDates, 
     ca2SearchTerm, 
     availableMonths, 
-    availableWeeks
+    availableWeeks,
+    staffStatusFilter,
+    staffStatusSets
   ]);
 
   // Thống kê tổng hợp Ca 2 theo Bưu Cục
@@ -2426,7 +2438,8 @@ export const Ca2OperationsWidget: React.FC<Ca2OperationsWidgetProps> = ({
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
                   <div className="relative">
                     <input
                       type="text"

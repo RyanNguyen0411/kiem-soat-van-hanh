@@ -39,6 +39,8 @@ import {
 import { UnifiedDrillDownModal } from '../components/common/UnifiedDrillDownModal';
 import type { DrillDownColumn, DrillDownSummaryKpi } from '../components/common/UnifiedDrillDownModal';
 import { ChartEmptyState } from '../components/common/ChartEmptyState';
+import { StaffStatusFilterSelect } from '../components/common/StaffStatusFilterSelect';
+import { buildStaffStatusSets, matchesStaffWorkStatus, type StaffWorkStatusFilter } from '../utils/staffStatusFilter';
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -121,6 +123,12 @@ export const OverviewTab: React.FC = () => {
     selectedDateGlobal && selectedDateGlobal !== 'all' ? [selectedDateGlobal] : []
   );
   const [filterLoaiHang, setFilterLoaiHang] = useState<string>('all');
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('all');
+
+  const staffStatusSets = useMemo(
+    () => buildStaffStatusSets(dataset),
+    [dataset.nhanSu, dataset.nghiViec]
+  );
 
   // Tự động đồng bộ Ngày từ Global Filter (chỉ cập nhật khi thay đổi từ bên ngoài)
   useEffect(() => {
@@ -287,17 +295,19 @@ export const OverviewTab: React.FC = () => {
     return dataset.gtcNhanVien.filter(r => {
       if (filterBuuCuc !== 'all' && r.buuCuc !== filterBuuCuc) return false;
       if (effectiveDates.length > 0 && !effectiveDates.includes(r.ngay)) return false;
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return false;
       return true;
     });
-  }, [dataset.gtcNhanVien, filterBuuCuc, effectiveDates]);
+  }, [dataset.gtcNhanVien, filterBuuCuc, effectiveDates, staffStatusFilter, staffStatusSets]);
 
   const filteredHh = useMemo(() => {
     return dataset.hoaHongNgay.filter(r => {
       if (filterBuuCuc !== 'all' && r.tenBC !== filterBuuCuc) return false;
       if (effectiveDates.length > 0 && !effectiveDates.includes(r.ngay)) return false;
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return false;
       return true;
     });
-  }, [dataset.hoaHongNgay, filterBuuCuc, effectiveDates]);
+  }, [dataset.hoaHongNgay, filterBuuCuc, effectiveDates, staffStatusFilter, staffStatusSets]);
 
   const filteredGlt = useMemo(() => {
     const matched = dataset.tonDongGlt.filter(r => {
@@ -1839,6 +1849,9 @@ export const OverviewTab: React.FC = () => {
             </select>
           </div>
 
+          {/* 2. Lọc Trạng Thái NV (Đang làm / Nghỉ việc) */}
+          <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
           {/* 2. Lọc Tháng Dạng Cuộn */}
           <div className="relative inline-block text-left shrink-0">
             <button
@@ -2873,7 +2886,7 @@ export const OverviewTab: React.FC = () => {
     
   {/* Post Office Master Ranking & Inline Expansion Section */}
       <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between bg-slate-50/60 dark:bg-slate-750">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60 dark:bg-slate-750">
           <div>
             <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
               Bảng Tổng Hợp Vận Hành 7 Bưu Cục (Nhấn Để Mở Rộng Chi Tiết)
@@ -2882,6 +2895,7 @@ export const OverviewTab: React.FC = () => {
               Cung cấp khả năng drill-down trực tiếp xuống danh sách nhân viên, cơ cấu ca hàng và đơn tồn
             </p>
           </div>
+          <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
         </div>
 
         <div className="overflow-x-auto">

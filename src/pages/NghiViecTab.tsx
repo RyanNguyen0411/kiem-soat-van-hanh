@@ -38,6 +38,9 @@ import { useDashboard } from '../context/DashboardContext';
 import { useAuth } from '../context/AuthContext';
 import { exportToCSV } from '../services/excelExportService';
 import { getCurrentMonthMMYYYY } from '../utils/dateEngine';
+import { StaffStatusFilterSelect } from '../components/common/StaffStatusFilterSelect';
+import type { StaffWorkStatusFilter } from '../utils/staffStatusFilter';
+import type { NghiViecRecord } from '../types/dashboard';
 
 // 7 Bưu cục chuẩn xác của Khu vực Long An (ĐNB)
 const OFFICIAL_POST_OFFICES = [
@@ -104,7 +107,42 @@ export function NghiViecTab() {
   const { currentUser } = useAuth();
   const isStaff = currentUser?.role === 'post_office_staff';
   const assignedPo = currentUser?.assignedPostOffice;
-  const rawList = dataset.nghiViec || [];
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('resigned');
+
+  const rawList = useMemo<NghiViecRecord[]>(() => {
+    const resignedRows = dataset.nghiViec || [];
+    if (staffStatusFilter === 'resigned') return resignedRows;
+
+    const activeAsRecords: NghiViecRecord[] = (dataset.nhanSu || []).map(r => ({
+      id: r.maNV,
+      ten: r.tenNV,
+      ngayVaoLamText: r.ngayVaoLamText || r.ngayVaoLam || '',
+      ngayNghiViecText: r.ngayNghiViecText || 'Đang làm việc',
+      chucVu: r.chucVu || 'NVPTTT',
+      buuCucRaw: r.buuCucRaw || r.buuCuc,
+      buuCuc: r.buuCuc,
+      maBC: '',
+      section: '',
+      am: r.am || 'AM Huy (ĐNB)',
+      lyDoNghiViec: 'Đang làm việc',
+      nhomLyDo: 'Đang làm việc',
+      nhomThamNien: r.nhomThamNien || '',
+      ngayLamViecCuoi: '',
+      ngayVaoLam: r.ngayVaoLam || '',
+      ngayNghiViec: 'Đang làm việc',
+      soNgayLam: r.thamNienNgay || 0,
+      sanLuongTb: 0,
+      mucLuongTb: 0,
+      isRealtimeLog: false,
+      thangNghiViec: '',
+      namNghiViec: '',
+      tuanNghiViec: '',
+    }));
+
+    if (staffStatusFilter === 'active') return activeAsRecords;
+    const seen = new Set(resignedRows.map(r => r.id));
+    return [...resignedRows, ...activeAsRecords.filter(r => !seen.has(r.id))];
+  }, [dataset.nghiViec, dataset.nhanSu, staffStatusFilter]);
 
   // Danh sách bưu cục hữu hiệu: Nếu là tài khoản phân hệ nhân viên thì CHỈ hiển thị đúng 1 bưu cục được cấp quyền
   const effectivePostOffices = useMemo(() => {
@@ -818,7 +856,16 @@ export function NghiViecTab() {
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <StaffStatusFilterSelect
+              value={staffStatusFilter}
+              onChange={(v) => {
+                setStaffStatusFilter(v);
+                setCurrentPage(1);
+              }}
+              compact
+            />
+
             <button
               type="button"
               onClick={() => setActiveTab('nhan_su')}
@@ -2026,10 +2073,20 @@ export function NghiViecTab() {
               </span>
             )}
           </div>
-          <div className="text-[11px] text-slate-400">
-            {isStaff 
-              ? 'Hiển thị ngày vào, ngày nghỉ, số ngày làm cụ thể & sản lượng TB' 
-              : 'Hiển thị ngày vào, ngày nghỉ, số ngày làm cụ thể, sản lượng & mức lương TB'}
+          <div className="flex flex-wrap items-center gap-2">
+            <StaffStatusFilterSelect
+              value={staffStatusFilter}
+              onChange={(v) => {
+                setStaffStatusFilter(v);
+                setCurrentPage(1);
+              }}
+              compact
+            />
+            <div className="text-[11px] text-slate-400">
+              {isStaff 
+                ? 'Hiển thị ngày vào, ngày nghỉ, số ngày làm cụ thể & sản lượng TB' 
+                : 'Hiển thị ngày vào, ngày nghỉ, số ngày làm cụ thể, sản lượng & mức lương TB'}
+            </div>
           </div>
         </div>
 

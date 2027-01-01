@@ -50,6 +50,8 @@ import type { FilterFieldConfig } from '../components/common/IndependentFilter';
 import { sortDatesDesc, extractMonths, extractWeeks, getCurrentMonthKey } from '../utils/dateEngine';
 import { exportToCSV } from '../services/excelExportService';
 import { safeFormatPercent, safeFormatNumber } from '../utils';
+import { StaffStatusFilterSelect } from '../components/common/StaffStatusFilterSelect';
+import { buildStaffStatusSets, matchesStaffWorkStatus, type StaffWorkStatusFilter } from '../utils/staffStatusFilter';
 
 export const GtcEmployeeTab: React.FC = () => {
   const { 
@@ -65,6 +67,12 @@ export const GtcEmployeeTab: React.FC = () => {
 
   const lastPushedBcRef = React.useRef<string>(isStaff && assignedPo ? assignedPo : (selectedBuuCucGlobal || 'all'));
   const lastPushedDateRef = React.useRef<string>(selectedDateGlobal || 'all');
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('all');
+
+  const staffStatusSets = useMemo(
+    () => buildStaffStatusSets(dataset),
+    [dataset.nhanSu, dataset.nghiViec]
+  );
 
   // 1. All unique dates desc (cột J sheet GTC Nhân viên & GTC Bưu cục)
   const allUniqueDatesDesc = useMemo(() => {
@@ -738,6 +746,7 @@ export const GtcEmployeeTab: React.FC = () => {
     }> = {};
 
     filteredData.forEach(r => {
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return;
       if (!map[r.maNV]) {
         map[r.maNV] = {
           maNV: r.maNV,
@@ -759,7 +768,7 @@ export const GtcEmployeeTab: React.FC = () => {
       ...e,
       gtcRate: e.tongDon > 0 ? parseFloat(((e.tongDonGTC / e.tongDon) * 100).toFixed(2)) : 0
     })).sort((a, b) => b.tongDonGTC - a.tongDonGTC);
-  }, [filteredData]);
+  }, [filteredData, staffStatusFilter, staffStatusSets]);
 
   // =========================================================================
   // REQUIREMENT 1: BẢNG MA TRẬN TỔNG HỢP THEO BƯU CỤC & NGÀY
@@ -815,6 +824,7 @@ export const GtcEmployeeTab: React.FC = () => {
     });
 
     dataset.gtcNhanVien.forEach(r => {
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return;
       const po = r.buuCuc;
       if (!poMap[po]) return;
 
@@ -918,7 +928,7 @@ export const GtcEmployeeTab: React.FC = () => {
       postOffices: Object.values(poMap),
       regionTotal
     };
-  }, [dataset.gtcNhanVien, matrixDates]);
+  }, [dataset.gtcNhanVien, matrixDates, staffStatusFilter, staffStatusSets]);
 
   // (State & logic biểu đồ sức ảnh hưởng khu vực đã được đóng gói độc lập vào RegionalInfluenceWidget)
 
@@ -1164,6 +1174,9 @@ export const GtcEmployeeTab: React.FC = () => {
       // 5. Lọc Ngày (Tick chọn ngày)
       if (tableFilterDates.length > 0 && !tableFilterDates.includes(r.ngay)) return false;
 
+      // 6. Lọc Tình trạng làm việc (Đang làm / Nghỉ việc)
+      if (!matchesStaffWorkStatus(r.maNV, r.tenNV, staffStatusFilter, staffStatusSets)) return false;
+
       return true;
     }).map(r => {
       const hh = hoaHongMap.get(`${r.maNV}_${r.ngay}`);
@@ -1187,7 +1200,9 @@ export const GtcEmployeeTab: React.FC = () => {
     tableFilterDates, 
     availableMonths, 
     availableWeeks,
-    hoaHongMap
+    hoaHongMap,
+    staffStatusFilter,
+    staffStatusSets
   ]);
 
   // Columns for DataTable - Căn giữa số liệu, cân đối và bố trí 3 cột Lấy ngay sau %GTC
@@ -2032,8 +2047,10 @@ export const GtcEmployeeTab: React.FC = () => {
             </p>
           </div>
 
-          {/* Nút chuyển đổi nhanh chế độ xem Biểu Đồ / Bảng Kê */}
-          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-xs self-start sm:self-auto">
+          {/* Bộ lọc Trạng thái NV + Nút chuyển đổi nhanh chế độ xem Biểu Đồ / Bảng Kê */}
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+            <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 text-xs">
             <button
               type="button"
               onClick={() => setTop10ViewMode('chart')}
@@ -2060,6 +2077,7 @@ export const GtcEmployeeTab: React.FC = () => {
               <Table className="w-3.5 h-3.5" />
               <span>Bảng Kê Top 10</span>
             </button>
+            </div>
           </div>
         </div>
 
@@ -2364,6 +2382,9 @@ export const GtcEmployeeTab: React.FC = () => {
               </button>
             </div>
 
+            {/* Lọc Trạng Thái NV (Đang làm / Nghỉ việc) */}
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
             {/* Expand / Collapse All */}
             <div className="inline-flex items-center gap-1.5">
               <button
@@ -2617,7 +2638,8 @@ export const GtcEmployeeTab: React.FC = () => {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
                 <span className="text-[11px] px-2.5 py-0.5 rounded font-semibold bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
                   Hiển thị: <strong className="text-orange-600 dark:text-orange-400 font-bold">{tableFilteredData.length.toLocaleString('vi-VN')}</strong> / {dataset.gtcNhanVien.length.toLocaleString('vi-VN')} ca phát
                 </span>

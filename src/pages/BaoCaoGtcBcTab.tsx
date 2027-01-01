@@ -25,6 +25,8 @@ import { sortDatesDesc } from '../utils/dateEngine';
 import { exportToCSV } from '../services/excelExportService';
 import { normalizePostOfficeName, normalizeDate } from '../utils/normalizationEngine';
 import { safeToFixed, safeFormatPercent } from '../utils';
+import { StaffStatusFilterSelect } from '../components/common/StaffStatusFilterSelect';
+import { buildStaffStatusSets, matchesStaffWorkStatus, type StaffWorkStatusFilter } from '../utils/staffStatusFilter';
 import nhanSuFallbackSnapshot from '../data/snapshots/nhan_su.json';
 import { 
   capturePostOfficeCard, 
@@ -101,7 +103,13 @@ export const BaoCaoGtcBcTab: React.FC = () => {
   }, [selectedBuuCucGlobal, isStaff, assignedPo]);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'alert_only' | 'off_only'>('all');
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('all');
   const [showKpis, setShowKpis] = useState<boolean>(true);
+
+  const staffStatusSets = useMemo(
+    () => buildStaffStatusSets(dataset),
+    [dataset.nhanSu, dataset.nghiViec]
+  );
 
   // Telegram Bot Integration State
   const [showTelegramModal, setShowTelegramModal] = useState<boolean>(false);
@@ -587,6 +595,7 @@ export const BaoCaoGtcBcTab: React.FC = () => {
     const list: (typeof postOfficeReportData[0]['offStaff'][0] & { buuCuc: string })[] = [];
     targetPos.forEach(po => {
       po.offStaff.forEach(off => {
+        if (!matchesStaffWorkStatus(off.maNV, off.tenNV, staffStatusFilter, staffStatusSets)) return;
         if (!searchQuery.trim()) {
           list.push({ ...off, buuCuc: po.buuCuc });
         } else {
@@ -598,7 +607,7 @@ export const BaoCaoGtcBcTab: React.FC = () => {
       });
     });
     return list;
-  }, [postOfficeReportData, selectedBuuCuc, searchQuery]);
+  }, [postOfficeReportData, selectedBuuCuc, searchQuery, staffStatusFilter, staffStatusSets]);
 
   // Handle Export to CSV/Excel
   const handleExportExcel = () => {
@@ -1094,6 +1103,8 @@ export const BaoCaoGtcBcTab: React.FC = () => {
 
           {/* Cụm Phải: TÌM KIẾM (CÙNG HÀNG) + XUẤT EXCEL + THU GỌN KPI */}
           <div className="flex items-center gap-2">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
             {/* TÌM KIẾM CÙNG HÀNG */}
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -1381,15 +1392,24 @@ export const BaoCaoGtcBcTab: React.FC = () => {
           ========================================================================= */}
       <div className="space-y-6">
         {displayedPostOffices.map(po => {
-          // Filter active staff by search query
+          // Filter active staff by search query & work status
           const filteredActive = po.activeStaff.filter(nv => {
+            if (!matchesStaffWorkStatus(nv.maNV, nv.tenNV, staffStatusFilter, staffStatusSets)) return false;
             if (!searchQuery.trim()) return true;
             const q = searchQuery.toLowerCase();
             return nv.tenNV.toLowerCase().includes(q) || nv.maNV.includes(q);
           });
 
-          // Filter off staff by search query
+          // Filter off staff by search query & work status
           const filteredOff = po.offStaff.filter(nv => {
+            if (!matchesStaffWorkStatus(nv.maNV, nv.tenNV, staffStatusFilter, staffStatusSets)) return false;
+            if (!searchQuery.trim()) return true;
+            const q = searchQuery.toLowerCase();
+            return nv.tenNV.toLowerCase().includes(q) || nv.maNV.includes(q);
+          });
+
+          const filteredPickupSpecialists = (po.pickupSpecialists || []).filter(nv => {
+            if (!matchesStaffWorkStatus(nv.maNV, nv.tenNV, staffStatusFilter, staffStatusSets)) return false;
             if (!searchQuery.trim()) return true;
             const q = searchQuery.toLowerCase();
             return nv.tenNV.toLowerCase().includes(q) || nv.maNV.includes(q);
@@ -1646,7 +1666,7 @@ export const BaoCaoGtcBcTab: React.FC = () => {
                   Võ Hoàng Phúc (3178591) và Lương Tuấn Minh (3178527)
                   Chỉ lấy hàng, không giao hàng -> Tách riêng biệt, hoàn toàn loại khỏi nhóm OFF
                   ========================================================================= */}
-              {po.pickupSpecialists && po.pickupSpecialists.length > 0 && (
+              {filteredPickupSpecialists.length > 0 && (
                 <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/20 border-t border-blue-200 dark:border-blue-900/60">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-2 mb-2 border-b border-blue-200/80 dark:border-blue-800/80">
                     <div className="flex items-center gap-2">
@@ -1654,7 +1674,7 @@ export const BaoCaoGtcBcTab: React.FC = () => {
                       <h4 className="text-xs font-black text-blue-900 dark:text-blue-300 uppercase tracking-wide flex items-center gap-2">
                         <span>Nhân Viên OFF (Nghỉ Lấy Ngày {selectedDate})</span>
                         <span className="px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 border border-blue-300 dark:border-blue-700">
-                          {po.pickupSpecialists.length} NV
+                          {filteredPickupSpecialists.length} NV
                         </span>
                       </h4>
                     </div>
@@ -1677,7 +1697,7 @@ export const BaoCaoGtcBcTab: React.FC = () => {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-blue-50 dark:divide-blue-900/30">
-                        {po.pickupSpecialists.map((sp, index) => (
+                        {filteredPickupSpecialists.map((sp, index) => (
                           <tr key={sp.maNV} className="hover:bg-blue-50/40 transition-colors">
                             {/* 0. STT */}
                             <td className="py-2.5 px-2 text-center font-mono font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap align-middle">

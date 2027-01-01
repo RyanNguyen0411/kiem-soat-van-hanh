@@ -261,14 +261,14 @@ export interface FetchCsvResult {
   durationMs: number;
 }
 
-async function fetchCsvWithTimeout(sheetName: string, timeoutMs = 8000): Promise<FetchCsvResult> {
-  const url = `https://docs.google.com/spreadsheets/d/${getSpreadsheetId()}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+async function fetchCsvWithTimeout(sheetName: string, timeoutMs = 15000): Promise<FetchCsvResult> {
+  const url = `https://docs.google.com/spreadsheets/d/${getSpreadsheetId()}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
   const startTime = Date.now();
 
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
     clearTimeout(timeoutId);
     const durationMs = Date.now() - startTime;
     if (!res.ok) {
@@ -439,13 +439,14 @@ export async function loadDataset(): Promise<DatasetLoadResult> {
       .filter(r => {
         const bc = reader.getCol(r, ['bưu cục', 'buu cuc', 'tên bc']);
         if (!bc || bc.toLowerCase() === 'grand total' || bc.trim() === '') return false;
-        const ngayRaw = reader.getCol(r, ['ngày', 'ngay', 'date']);
+        const ngayRaw = reader.getCol(r, ['ngày', 'ngay', 'date']) || reader.getCol(r, ['time', 'thời gian', 'thoi gian']);
         const d = normalizeDate(ngayRaw);
         return d.isValid;
       })
       .map(r => {
         const buuCuc = normalizePostOfficeName(reader.getCol(r, ['bưu cục', 'buu cuc', 'tên bc']));
-        const ngay = normalizeDate(reader.getCol(r, ['ngày', 'ngay', 'date'])).standard || '';
+        const ngayRaw = reader.getCol(r, ['ngày', 'ngay', 'date']) || reader.getCol(r, ['time', 'thời gian', 'thoi gian']);
+        const ngay = normalizeDate(ngayRaw).standard || '';
         return {
           buuCuc,
           loaiHang: reader.getCol(r, ['loại hàng', 'loai hang', 'ca']) || 'Chưa phân loại',
@@ -603,7 +604,7 @@ export async function loadDataset(): Promise<DatasetLoadResult> {
       .filter(r => {
         const nvRaw = reader.getCol(r, ['nhân viên', 'nhan vien']);
         if (!nvRaw) return false;
-        const ngayRaw = reader.getCol(r, ['ngày', 'ngay', 'date']);
+        const ngayRaw = reader.getCol(r, ['ngày', 'ngay', 'date']) || reader.getCol(r, ['thời gian', 'thoi gian', 'time']);
         const d = normalizeDate(ngayRaw);
         if (!d.isValid) return false;
 
@@ -619,7 +620,8 @@ export async function loadDataset(): Promise<DatasetLoadResult> {
         const tenBC = postOfficeMeta.standardName;
         const maBC = postOfficeMeta.standardCode;
         const buuCucRaw = tenBC === '(LAN) Cần Đước 1' ? '23220000 - (LAN) Cần Đước 1' : bcRaw;
-        const ngay = normalizeDate(reader.getCol(r, ['ngày', 'ngay', 'date'])).standard || '';
+        const ngayRaw = reader.getCol(r, ['ngày', 'ngay', 'date']) || reader.getCol(r, ['thời gian', 'thoi gian', 'time']);
+        const ngay = normalizeDate(ngayRaw).standard || '';
 
         return {
           nhanVienRaw: nvRaw,

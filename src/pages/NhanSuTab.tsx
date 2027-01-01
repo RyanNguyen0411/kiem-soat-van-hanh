@@ -35,6 +35,9 @@ import { useDashboard } from '../context/DashboardContext';
 import { useAuth } from '../context/AuthContext';
 import { exportToCSV } from '../services/excelExportService';
 import { NhanSuOperationalAlertsCard } from '../components/nhan-su/NhanSuOperationalAlertsCard';
+import { StaffStatusFilterSelect } from '../components/common/StaffStatusFilterSelect';
+import type { StaffWorkStatusFilter } from '../utils/staffStatusFilter';
+import type { NhanSuRecord } from '../types/dashboard';
 
 // Helper to calculate seniority days: Reference Dataset Date - NgayVaoLam
 function calcSeniorityDays(ngayVaoLamStr: string, refDateStr?: string): number {
@@ -152,10 +155,40 @@ export const NhanSuTab: React.FC = () => {
   // State quản lý xem chi tiết nhóm thâm niên
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   
-  // Staff list (ID 3175777 Trần Trọng Phú là NVXL tại Tầm Vu)
+  const [staffStatusFilter, setStaffStatusFilter] = useState<StaffWorkStatusFilter>('active');
+
+  // Staff list (Hỗ trợ lọc Đang làm việc / Đã nghỉ việc / Tất cả)
   const staffList = useMemo(() => {
-    return dataset.nhanSu || [];
-  }, [dataset.nhanSu]);
+    const activeRows = (dataset.nhanSu || []).map(r => ({
+      ...r,
+      trangThai: r.trangThai || 'Đang làm việc'
+    }));
+    if (staffStatusFilter === 'active') return activeRows;
+
+    const resignedRows: NhanSuRecord[] = (dataset.nghiViec || []).map(r => ({
+      maNV: r.id,
+      tenNV: r.ten,
+      chucVu: r.chucVu || 'NVPTTT',
+      ngayVaoLamText: r.ngayVaoLamText || r.ngayVaoLam || '',
+      ngayNghiViecText: r.ngayNghiViecText || r.ngayNghiViec || '',
+      trangThai: `Đã nghỉ việc (${r.ngayNghiViec || 'N/A'})`,
+      buuCucRaw: r.buuCucRaw || r.buuCuc,
+      buuCuc: r.buuCuc,
+      zone: 'ĐNB',
+      am: r.am || 'AM Huy (ĐNB)',
+      loaiHD: '',
+      tinh: 'Long An',
+      vung: 'Đông Nam Bộ',
+      nhomThamNien: r.nhomThamNien || '',
+      ngayVaoLam: r.ngayVaoLam || '',
+      thamNienNgay: r.soNgayLam || 0,
+    }));
+
+    if (staffStatusFilter === 'resigned') return resignedRows;
+
+    const seen = new Set(activeRows.map(r => r.maNV));
+    return [...activeRows, ...resignedRows.filter(r => !seen.has(r.maNV))];
+  }, [dataset.nhanSu, dataset.nghiViec, staffStatusFilter]);
 
   // Tab filter: 'all' or post office name (Đồng bộ toàn hệ thống, khóa chặt nếu là nhân viên phân hệ)
   const [selectedBuuCuc, setSelectedBuuCuc] = useState<string>(() => isStaff && assignedPo ? assignedPo : (selectedBuuCucGlobal || 'all'));
@@ -494,7 +527,9 @@ export const NhanSuTab: React.FC = () => {
           </div>
 
           {/* Right: Quick Search, Export & Toggle KPI */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
             <div className="relative">
               <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
@@ -1247,6 +1282,8 @@ export const NhanSuTab: React.FC = () => {
 
           {/* Quick Filters inside Table */}
           <div className="flex items-center gap-2 flex-wrap">
+            <StaffStatusFilterSelect value={staffStatusFilter} onChange={setStaffStatusFilter} compact />
+
             {/* Chức vụ filter */}
             <select
               value={selectedRole}
